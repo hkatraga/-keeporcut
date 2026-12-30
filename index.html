@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeepOrCut — Xbox Game Pass Reality Check (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            seismic: ['Calibri', 'Carlito', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Calibri', 'Carlito', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['Calibri', 'Carlito', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#EFEDE7',
+              100: '#F7F6F2',
+              200: '#E5E2D9',
+              300: '#D2CFC4',
+            },
+            ink: {
+              950: '#0D0F0E',
+              900: '#151917',
+              850: '#1C2220',
+              800: '#232A27',
+              700: '#2E3531',
+              500: '#6E7872',
+              400: '#959E98',
+            },
+            limepop: {
+              300: '#67E883',
+              400: '#3AD65A',
+              500: '#107C10',
+              600: '#0C610C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #0D0F0E;
+      color: #F7F6F2;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #0D0F0E;
+      background-image: radial-gradient(rgba(247, 246, 242, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .font-seismic {
+      font-family: Calibri, Carlito, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Dark-canvas lime-accented range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: #222925;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3AD65A;
+      border: 3px solid #0D0F0E;
+      box-shadow: 0 0 0 2px #3AD65A;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3AD65A;
+      border: 3px solid #0D0F0E;
+      box-shadow: 0 0 0 2px #3AD65A;
+    }
+
+    /* Tactile minimalist dark toggle switches */
+    .switch-track {
+      width: 42px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #222925;
+      border: 1px solid rgba(247, 246, 242, 0.14);
+      position: relative;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .switch-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #959E98;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    input.sr-toggle:checked + .switch-track {
+      background: #3AD65A;
+      border-color: #3AD65A;
+    }
+    input.sr-toggle:checked + .switch-track .switch-thumb {
+      transform: translateX(18px);
+      background: #0D0F0E;
+    }
+    input.sr-toggle:focus-visible + .switch-track {
+      outline: 2px solid #3AD65A;
+      outline-offset: 2px;
+    }
+
+    /* Progression rail active highlight */
+    .step-node {
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .step-block:hover .step-node,
+    .step-block.is-active .step-node {
+      background-color: #3AD65A;
+      color: #0D0F0E;
+      border-color: #3AD65A;
+      transform: scale(1.06);
+    }
+    .step-block.is-active .step-connector {
+      background-color: rgba(58, 214, 90, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-cream-100 font-sans selection:bg-limepop-400 selection:text-ink-950">
+
+  <!-- Minimalist Top Navigation -->
+  <header class="sticky top-0 z-30 bg-ink-950/90 backdrop-blur-md border-b border-cream-100/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-limepop-400 inline-block transition-transform group-hover:scale-125"></span>
+        <span class="font-seismic text-base sm:text-lg font-extrabold tracking-tight text-cream-100">KeepOrCut</span>
+        <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-limepop-400/15 text-limepop-400 border border-limepop-400/30">2026 US</span>
+      </a>
+
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="#step-01" class="hidden md:inline-block text-xs font-mono text-ink-400 hover:text-limepop-400 px-2.5 py-1.5 rounded-full transition">01 Profile</a>
+        <a href="#step-02" class="hidden md:inline-block text-xs font-mono text-ink-400 hover:text-limepop-400 px-2.5 py-1.5 rounded-full transition">02 Tier</a>
+        <a href="#step-03" class="hidden md:inline-block text-xs font-mono text-ink-400 hover:text-limepop-400 px-2.5 py-1.5 rounded-full transition">03 Habits</a>
+        <a href="#step-05" id="toggle-data-btn" class="text-xs font-mono text-ink-400 hover:text-limepop-400 px-2.5 py-1.5 rounded-full transition">05 Data</a>
+        <button id="reset-btn" type="button" class="ml-1 inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-cream-100/20 text-cream-100 hover:border-limepop-400 hover:text-limepop-400 transition">
+          <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+          <span>Reset</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <!-- Asymmetric Editorial Hero -->
+    <section class="pt-10 pb-8 sm:pt-14 sm:pb-10 border-b border-cream-100/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-8">
+        <h1 class="font-seismic text-4xl sm:text-6xl font-extrabold tracking-tight text-cream-50 leading-[1.02]">
+          Is Xbox Game Pass <span class="text-limepop-400">actually worth it</span> for how you play?
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-cream-300/85 leading-relaxed max-w-xl">
+          Your yearly games, real sale prices, and 2026 US gamer data—distilled into a 15-second subscription verdict.
+        </p>
+      </div>
+
+      <!-- Compact Progress Legend -->
+      <div class="lg:col-span-4 flex flex-col lg:items-end justify-end gap-2.5">
+        <div class="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-ink-900 border border-cream-100/10">
+          <a href="#step-01" class="step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-limepop-400 text-ink-950 transition">01</a>
+          <a href="#step-02" class="step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full text-ink-400 hover:text-cream-100 transition">02</a>
+          <a href="#step-03" class="step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full text-ink-400 hover:text-cream-100 transition">03</a>
+          <a href="#step-04" class="step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full text-ink-400 hover:text-cream-100 transition">04</a>
+          <a href="#step-05" class="step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full text-ink-400 hover:text-cream-100 transition">05</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Architectural Workspace: Vertical Progression Rail + Sticky Light Cream Dossier -->
+    <section id="calculator" class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left: Continuous Vertical Progression Rail (6 cols) -->
+      <div class="lg:col-span-6 space-y-0">
+
+        <!-- STEP 01: Gamer Profile Presets -->
+        <div id="step-01" data-step="01" class="step-block is-active relative pl-12 sm:pl-14 pb-10">
+          <div class="step-connector absolute left-[17px] top-10 bottom-0 w-px bg-cream-100/15"></div>
+          <div class="step-node absolute left-0 top-0 w-9 h-9 rounded-full border border-cream-100/20 bg-ink-900 text-cream-100 font-seismic text-xs font-extrabold flex items-center justify-center">01</div>
+
+          <div class="mb-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="font-seismic text-xl sm:text-2xl font-bold tracking-tight text-cream-50">Pick a US gamer profile</h2>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-ink-400">Circana Q3 2025</span>
+            </div>
+            <p class="text-xs text-ink-400 mt-0.5">Start with a real population benchmark, then customize below.</p>
+          </div>
+
+          <div id="preset-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- STEP 02: Subscription Tier & Rhythm -->
+        <div id="step-02" data-step="02" class="step-block relative pl-12 sm:pl-14 pb-10">
+          <div class="step-connector absolute left-[17px] top-10 bottom-0 w-px bg-cream-100/15"></div>
+          <div class="step-node absolute left-0 top-0 w-9 h-9 rounded-full border border-cream-100/20 bg-ink-900 text-cream-100 font-seismic text-xs font-extrabold flex items-center justify-center">02</div>
+
+          <div class="mb-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="font-seismic text-xl sm:text-2xl font-bold tracking-tight text-cream-50">Your tier &amp; cadence</h2>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-limepop-400">Apr 2026 USD</span>
+            </div>
+          </div>
+
+          <div id="tier-grid" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+          <p id="tier-note" class="mt-3 text-xs text-ink-400 leading-relaxed"></p>
+
+          <!-- v2: Custom Effective Monthly Price Override (Prepaid / Stacked Deals) -->
+          <div class="mt-4 p-3.5 rounded-2xl bg-ink-850 border border-ink-700 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-cream-100 flex items-center gap-2">
+                <span>Custom Effective Rate</span>
+                <span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-limepop-400/15 text-limepop-400">v2</span>
+              </div>
+              <p class="text-[11px] text-ink-400 mt-0.5">Override MSRP for prepaid cards, Costco/Target deals, or stacked rates</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center rounded-full bg-ink-950 border border-ink-700 focus-within:border-limepop-400 px-3 py-1">
+                <span class="text-xs font-bold text-ink-400 mr-1">$</span>
+                <input id="custom-monthly-input" type="number" min="0" max="60" step="0.50" placeholder="MSRP" aria-label="Custom monthly price in USD" class="w-16 bg-transparent text-xs font-bold text-limepop-400 placeholder-ink-500 focus:outline-none tabular-nums" />
+                <span class="text-[11px] text-ink-400 ml-1">/mo</span>
+              </div>
+              <button id="clear-custom-rate-btn" type="button" class="hidden text-[11px] font-bold text-ink-400 hover:text-limepop-400 underline transition">MSRP</button>
+            </div>
+          </div>
+
+          <!-- Burst-Subbing Slider inside Step 02 -->
+          <div class="mt-5 p-4 rounded-2xl bg-ink-900 border border-cream-100/10">
+            <div class="flex items-baseline justify-between mb-2.5">
+              <div>
+                <label for="months-slider" class="text-sm font-semibold text-cream-100">Months subscribed per year</label>
+                <p class="text-[11px] text-ink-400">Slide down to model burst-subscribing</p>
+              </div>
+              <span id="months-val" class="text-lg font-extrabold font-mono text-limepop-400 tabular-nums">12 mo</span>
+            </div>
+            <input id="months-slider" type="range" min="1" max="12" step="1" value="12" />
+            <div class="flex justify-between text-[10px] font-mono text-ink-500 mt-2">
+              <span>1 mo (burst)</span>
+              <span>6 mos</span>
+              <span>12 mos (full year)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 03: Yearly Gaming Habits -->
+        <div id="step-03" data-step="03" class="step-block relative pl-12 sm:pl-14 pb-10">
+          <div class="step-connector absolute left-[17px] top-10 bottom-0 w-px bg-cream-100/15"></div>
+          <div class="step-node absolute left-0 top-0 w-9 h-9 rounded-full border border-cream-100/20 bg-ink-900 text-cream-100 font-seismic text-xs font-extrabold flex items-center justify-center">03</div>
+
+          <div class="mb-4">
+            <h2 class="font-seismic text-xl sm:text-2xl font-bold tracking-tight text-cream-50">Your yearly gaming habits</h2>
+            <p class="text-xs text-ink-400 mt-0.5">Split launch buys from patient sale picks and quick demos.</p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Day-One AAA -->
+            <div class="p-4 rounded-2xl bg-ink-900 border border-cream-100/10">
+              <div class="flex items-baseline justify-between mb-2">
+                <label for="dayone-slider" class="text-sm font-semibold text-cream-100">Day-One AAA games finished</label>
+                <span id="dayone-val" class="text-base font-extrabold font-mono text-limepop-400 tabular-nums">2 / yr</span>
+              </div>
+              <input id="dayone-slider" type="range" min="0" max="12" step="1" value="2" />
+              <div class="flex items-center justify-between gap-2 mt-3">
+                <span class="text-[11px] text-ink-400">Launch price benchmark</span>
+                <div class="inline-flex rounded-full bg-ink-950 p-0.5 border border-cream-100/10" role="group" aria-label="Day-One price">
+                  <button type="button" data-price-group="dayOne" data-price="60" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">$60</button>
+                  <button type="button" data-price-group="dayOne" data-price="70" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-limepop-400 text-ink-950 transition">$70</button>
+                  <button type="button" data-price-group="dayOne" data-price="80" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">$80</button>
+                </div>
+              </div>
+              <p id="dayone-warning" class="hidden mt-2.5 text-xs text-ink-950 bg-limepop-400 rounded-xl px-3 py-2 font-medium">
+                Selected tier excludes Day-One launches (Premium adds Xbox titles within 12 mos). Day-One titles count as out-of-pocket buys.
+              </p>
+            </div>
+
+            <!-- Sale / Indie -->
+            <div class="p-4 rounded-2xl bg-ink-900 border border-cream-100/10">
+              <div class="flex items-baseline justify-between mb-2">
+                <label for="sale-slider" class="text-sm font-semibold text-cream-100">Sale &amp; indie games finished</label>
+                <span id="sale-val" class="text-base font-extrabold font-mono text-limepop-400 tabular-nums">2 / yr</span>
+              </div>
+              <input id="sale-slider" type="range" min="0" max="20" step="1" value="2" />
+              <div class="flex items-center justify-between gap-2 mt-3">
+                <span class="text-[11px] text-ink-400">Typical Steam / Xbox sale price</span>
+                <div class="inline-flex rounded-full bg-ink-950 p-0.5 border border-cream-100/10" role="group" aria-label="Sale price">
+                  <button type="button" data-price-group="sale" data-price="15" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">$15</button>
+                  <button type="button" data-price-group="sale" data-price="20" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-limepop-400 text-ink-950 transition">$20</button>
+                  <button type="button" data-price-group="sale" data-price="35" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">$35</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tried & Dropped -->
+            <div class="p-4 rounded-2xl bg-ink-900 border border-cream-100/10">
+              <div class="flex items-baseline justify-between mb-2">
+                <label for="dropped-slider" class="text-sm font-semibold text-cream-100">Games tried &amp; dropped (&lt;2 hrs)</label>
+                <span id="dropped-val" class="text-base font-extrabold font-mono text-limepop-400 tabular-nums">4 / yr</span>
+              </div>
+              <input id="dropped-slider" type="range" min="0" max="25" step="1" value="4" />
+              <div class="flex items-center justify-between gap-2 mt-3">
+                <span class="text-[11px] text-ink-400">Demo / avoided-regret value each</span>
+                <div class="inline-flex rounded-full bg-ink-950 p-0.5 border border-cream-100/10" role="group" aria-label="Drop value">
+                  <button type="button" data-price-group="drop" data-price="0" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">$0</button>
+                  <button type="button" data-price-group="drop" data-price="5" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-limepop-400 text-ink-950 transition">$5</button>
+                  <button type="button" data-price-group="drop" data-price="10" class="price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">$10</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 04: Zero-Bloat Offsets & Sharing -->
+        <div id="step-04" data-step="04" class="step-block relative pl-12 sm:pl-14 pb-2">
+          <div class="step-node absolute left-0 top-0 w-9 h-9 rounded-full border border-cream-100/20 bg-ink-900 text-cream-100 font-seismic text-xs font-extrabold flex items-center justify-center">04</div>
+
+          <div class="mb-4">
+            <h2 class="font-seismic text-xl sm:text-2xl font-bold tracking-tight text-cream-50">Zero-bloat offsets</h2>
+            <p class="text-xs text-ink-400 mt-0.5">Credit only the bundled perks you already pay for.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-ink-900 border border-cream-100/10 hover:border-cream-100/25 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-semibold text-cream-100">Console Online Multiplayer</div>
+                <div id="perk-mp-tag" class="text-xs text-ink-400">Active · Credits $9.99/mo on this tier</div>
+              </div>
+              <input id="perk-mp" type="checkbox" class="sr-only sr-toggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-ink-900 border border-cream-100/10 hover:border-cream-100/25 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-semibold text-cream-100">Fortnite Crew</div>
+                <div id="perk-fn-tag" class="text-xs text-ink-400">Active · Credits $11.99/mo on Ultimate</div>
+              </div>
+              <input id="perk-fn" type="checkbox" class="sr-only sr-toggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-ink-900 border border-cream-100/10 hover:border-cream-100/25 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-semibold text-cream-100">EA Play</div>
+                <div id="perk-ea-tag" class="text-xs text-ink-400">Active · Credits $5.99/mo on this tier</div>
+              </div>
+              <input id="perk-ea" type="checkbox" class="sr-only sr-toggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-limepop-400/10 border border-limepop-400/35 hover:bg-limepop-400/15 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-bold text-cream-50 flex items-center gap-2">
+                  <span>Split across 2 gamers</span>
+                  <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-limepop-400 text-ink-950">50% off</span>
+                </div>
+                <div class="text-xs text-cream-300/80 mt-0.5">Home Xbox / household sharing halves effective cost</div>
+              </div>
+              <input id="split-household" type="checkbox" class="sr-only sr-toggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+
+            <!-- v1.1: Microsoft Rewards Credit (Tier-Capped Apr 2026) -->
+            <div class="p-3.5 rounded-2xl bg-ink-900 border border-cream-100/10">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold text-cream-100 flex items-center gap-2">
+                    <span>Microsoft Rewards Credit</span>
+                    <span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-limepop-400/15 text-limepop-400">v1.1</span>
+                  </div>
+                  <div id="rewards-cap-note" class="text-xs text-ink-400 mt-0.5">Up to $100/yr on Ultimate</div>
+                </div>
+                <div class="inline-flex rounded-full bg-ink-950 p-0.5 border border-cream-100/10" role="group" aria-label="Microsoft Rewards credit">
+                  <button type="button" data-rewards-level="0" class="rewards-pill px-2.5 py-1 text-[11px] font-mono font-bold rounded-full bg-limepop-400 text-ink-950 transition">$0</button>
+                  <button type="button" data-rewards-level="0.5" class="rewards-pill px-2.5 py-1 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">50%</button>
+                  <button type="button" data-rewards-level="1" class="rewards-pill px-2.5 py-1 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition">Max</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- v1.1: Permanent Ownership / Steam Deck Weighting -->
+            <label class="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-ink-900 border border-cream-100/10 hover:border-cream-100/25 cursor-pointer transition">
+              <div>
+                <div class="text-sm font-semibold text-cream-100 flex items-center gap-2">
+                  <span>Value Permanent Ownership</span>
+                  <span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-limepop-400/15 text-limepop-400">v1.1</span>
+                </div>
+                <div class="text-xs text-ink-400 mt-0.5">Applies a 25% rental discount for Steam Deck / modding / permanent library</div>
+              </div>
+              <input id="value-ownership" type="checkbox" class="sr-only sr-toggle" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sticky Elevated Slate-Grey Verdict Dossier (6 cols — Zero Glare v2) -->
+      <div class="lg:col-span-6 lg:sticky lg:top-24">
+        <div id="verdict-card" class="rounded-3xl bg-ink-850 text-cream-100 overflow-hidden shadow-2xl shadow-black/60 border border-ink-700">
+          <!-- Top Official Xbox Emerald Accent Bar -->
+          <div class="h-1.5 w-full bg-limepop-400"></div>
+
+          <div class="p-6 sm:p-8">
+            <!-- Status + Percentile -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-cream-100/10">
+              <span id="verdict-badge" class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-ink-950 text-limepop-400 border border-ink-700">
+                <span>OVERPAYING</span>
+              </span>
+              <span id="percentile-badge" class="text-[11px] font-mono font-semibold text-ink-400">
+                Top 37% of US game buyers (Circana)
+              </span>
+            </div>
+
+            <!-- Giant Verdict Readout -->
+            <div class="py-6 border-b border-cream-100/10">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div class="text-[10px] font-mono uppercase tracking-widest text-ink-400 mb-1">Annual Reality Check</div>
+                  <p id="verdict-headline" class="font-seismic text-3xl sm:text-4xl font-extrabold tracking-tight text-cream-100 leading-none">Overpaying $76/yr</p>
+                </div>
+                <div class="sm:text-right shrink-0">
+                  <div class="text-[10px] font-mono uppercase tracking-widest text-ink-400">Net Effective</div>
+                  <div id="effective-monthly" class="text-2xl font-extrabold font-mono text-limepop-400 tabular-nums mt-0.5">$22.99<span class="text-xs font-normal text-ink-400">/mo</span></div>
+                </div>
+              </div>
+              <p id="verdict-subtext" class="mt-3.5 text-sm text-cream-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Emerald Best Move Strip -->
+            <div class="my-5 p-4 rounded-2xl bg-limepop-500/15 border border-limepop-400/30 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-limepop-400 text-ink-950 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </span>
+              <div class="text-xs sm:text-sm text-cream-100 leading-relaxed">
+                <span class="font-bold text-limepop-400">Best Move: </span>
+                <span id="smart-alt-text"></span>
+              </div>
+            </div>
+
+            <!-- 4 Crisp Elevated KPIs -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pb-5 border-b border-cream-100/10">
+              <div class="p-3 rounded-xl bg-ink-800 border border-ink-700">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-ink-400">Net Sub / Yr</div>
+                <div id="kpi-sub-cost" class="text-base font-extrabold font-mono text-cream-100 mt-1 tabular-nums">$276</div>
+                <div id="kpi-sub-note" class="text-[10px] text-ink-400 mt-0.5 truncate">12 mos</div>
+              </div>
+              <div class="p-3 rounded-xl bg-ink-800 border border-ink-700">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-ink-400">Buy Value</div>
+                <div id="kpi-buy-val" class="text-base font-extrabold font-mono text-cream-100 mt-1 tabular-nums">$200</div>
+                <div id="kpi-buy-note" class="text-[10px] text-ink-400 mt-0.5 truncate">4 finished</div>
+              </div>
+              <div class="p-3 rounded-xl bg-ink-800 border border-ink-700">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-ink-400">Break-Even</div>
+                <div id="kpi-breakeven" class="text-base font-extrabold font-mono text-cream-100 mt-1 tabular-nums">3.9 AAA</div>
+                <div id="kpi-breakeven-note" class="text-[10px] text-ink-400 mt-0.5 truncate">at $70/game</div>
+              </div>
+              <div class="p-3 rounded-xl bg-ink-800 border border-ink-700">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-ink-400">Cost / Game</div>
+                <div id="kpi-per-game" class="text-base font-extrabold font-mono text-cream-100 mt-1 tabular-nums">$69.00</div>
+                <div id="kpi-per-game-note" class="text-[10px] text-ink-400 mt-0.5 truncate">across 4</div>
+              </div>
+            </div>
+
+            <!-- Cost Comparison Bar Chart -->
+            <div class="pt-5 pb-6">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-ink-400 font-semibold">Annual Cost Comparison</span>
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-limepop-400 text-ink-950">Mint = Cheapest</span>
+              </div>
+              <div class="relative h-52 w-full">
+                <canvas id="comparison-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-cream-100/10">
+              <button id="copy-verdict-btn" type="button" class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full bg-limepop-400 hover:bg-limepop-300 text-ink-950 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy Verdict for Reddit</span>
+              </button>
+              <span class="text-[11px] text-ink-400 text-center sm:text-right">2026 note: Future <em>Call of Duty</em> excluded Day-One.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 05: Full-Width Editorial Data Showcase -->
+    <section id="step-05" class="py-12 border-t border-cream-100/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-limepop-400 text-ink-950 font-seismic text-sm font-extrabold flex items-center justify-center shrink-0">05</div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-limepop-400">Grounded Research &amp; Sources</span>
+            <h2 class="font-seismic text-2xl sm:text-3xl font-extrabold tracking-tight text-cream-50">The 2026 data behind your verdict.</h2>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-ink-400">Circana · Steam Replay 2026 · Newzoo · Ampere</span>
+      </div>
+
+      <!-- 3 Contrasting Architectural Stat Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div class="p-6 rounded-2xl bg-ink-850 border border-ink-700 text-cream-100">
+          <div class="font-seismic text-4xl font-extrabold tracking-tight text-limepop-400">63%</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-cream-100 mt-2">Buy 2 or fewer new games/yr</div>
+          <p class="text-xs text-ink-400 mt-2 leading-relaxed">
+            Circana's Q3 2025 US survey found 33% buy 0 new games, 12% buy 1, and 18% buy 2. Only 14% buy 1+ new game per month.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-ink-900 border border-cream-100/15 text-cream-100">
+          <div class="font-seismic text-4xl font-extrabold tracking-tight text-limepop-400">10%</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-cream-50 mt-2">Playtime on 2026 new releases</div>
+          <p class="text-xs text-ink-400 mt-2 leading-relaxed">
+            Steam Replay 2026 shows 88% of playtime went to older games (46% to 8+ yr classics). Across PC &amp; console, 57% goes to 6+ yr old titles (Newzoo).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-limepop-500 text-cream-100">
+          <div class="font-seismic text-4xl font-extrabold tracking-tight text-cream-100">&lt;2 hrs</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-cream-100 mt-2">The Sampling Illusion</div>
+          <p class="text-xs text-cream-100/90 mt-2 leading-relaxed">
+            Xbox players touch +2 more titles/mo than PlayStation (Ampere), while showing zero lift on games played ≥2 hrs (Newzoo)—proving most tries act as quick demos worth ~$5 each.
+          </p>
+        </div>
+      </div>
+
+      <!-- Apr 2026 Pricing Ledger -->
+      <div class="rounded-2xl bg-ink-900 border border-cream-100/12 p-5 sm:p-6 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-seismic text-base font-bold text-cream-50">Current Xbox Game Pass Tiers</h3>
+          <span class="text-[11px] font-mono text-limepop-400">Post-Rollback &amp; Nov 2026 Cloud Caps</span>
+        </div>
+        <table class="w-full text-xs text-left min-w-[540px]">
+          <thead>
+            <tr class="text-[10px] font-mono uppercase tracking-wider text-ink-400 border-b border-cream-100/10">
+              <th class="pb-3 font-semibold">Tier</th>
+              <th class="pb-3 font-semibold">Monthly (USD)</th>
+              <th class="pb-3 font-semibold">Annualized</th>
+              <th class="pb-3 font-semibold">Day-One Access</th>
+              <th class="pb-3 font-semibold">Cloud Cap &amp; Perks</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cream-100/10 text-cream-200">
+            <tr>
+              <td class="py-3 font-bold text-cream-50">Essential</td>
+              <td class="py-3 font-mono">$9.99/mo</td>
+              <td class="py-3 font-mono">$119.88 <span class="text-ink-400">($79.99 card)</span></td>
+              <td class="py-3 text-ink-400">No</td>
+              <td class="py-3">5 hrs/mo Cloud · Online MP · 50+ games</td>
+            </tr>
+            <tr>
+              <td class="py-3 font-bold text-cream-50">PC Game Pass</td>
+              <td class="py-3 font-mono">$13.99/mo</td>
+              <td class="py-3 font-mono">$167.88</td>
+              <td class="py-3 font-semibold text-limepop-400">Yes (excl. CoD)</td>
+              <td class="py-3">No Cloud · EA Play · 300+ PC games</td>
+            </tr>
+            <tr>
+              <td class="py-3 font-bold text-cream-50">Premium</td>
+              <td class="py-3 font-mono">$14.99/mo</td>
+              <td class="py-3 font-mono">$179.88</td>
+              <td class="py-3 text-ink-400">Within 12 mos</td>
+              <td class="py-3">10 hrs/mo Cloud · Online MP · 200+ games</td>
+            </tr>
+            <tr>
+              <td class="py-3 font-bold text-cream-50">Ultimate</td>
+              <td class="py-3 font-mono">$22.99/mo</td>
+              <td class="py-3 font-mono">$275.88</td>
+              <td class="py-3 font-semibold text-limepop-400">Yes (excl. CoD)</td>
+              <td class="py-3">15 hrs/mo Cloud · EA Play · Ubisoft+ · Fortnite Crew</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t border-cream-100/10 text-xs text-ink-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span class="font-mono">KeepOrCut v2 · Free community tool · Zero ads, zero affiliates.</span>
+    <span>US USD pricing verified Dec 2026.</span>
+  </footer>
+
+  <!-- Minimalist Lime Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-limepop-400 text-ink-950 text-xs font-mono font-bold px-4 py-3 rounded-full shadow-2xl flex items-center gap-2">
+    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+    <span id="toast-msg">Copied verdict to clipboard</span>
+  </div>
+
+  <script>
+    const TIERS = {
+      essential: {
+        id: 'essential',
+        name: 'Essential',
+        monthly: 9.99,
+        prepaidAnnual: 79.99,
+        rewardsCap: 25,
+        dayOne: false,
+        perks: { mp: true, fn: false, ea: false },
+        tagline: '50+ games · Online MP · 5h Cloud',
+        note: 'Essential ($9.99/mo or $79.99/yr prepaid card) is mainly for console online multiplayer. No Day-One launches.'
+      },
+      pc: {
+        id: 'pc',
+        name: 'PC Game Pass',
+        monthly: 13.99,
+        prepaidAnnual: null,
+        rewardsCap: 0,
+        dayOne: true,
+        perks: { mp: false, fn: false, ea: true },
+        tagline: '300+ PC games · Day-One* · EA Play',
+        note: 'PC Game Pass ($13.99/mo) includes Day-One Xbox PC launches (excl. future CoD) and EA Play. No Cloud Gaming.'
+      },
+      premium: {
+        id: 'premium',
+        name: 'Premium',
+        monthly: 14.99,
+        prepaidAnnual: null,
+        rewardsCap: 50,
+        dayOne: false,
+        perks: { mp: true, fn: false, ea: false },
+        tagline: '200+ games · Within 12m · 10h Cloud',
+        note: 'Premium ($14.99/mo) includes console online multiplayer + 200+ games, with new Xbox titles joining within 12 months.'
+      },
+      ultimate: {
+        id: 'ultimate',
+        name: 'Ultimate',
+        monthly: 22.99,
+        prepaidAnnual: null,
+        rewardsCap: 100,
+        dayOne: true,
+        perks: { mp: true, fn: true, ea: true },
+        tagline: '500+ games · Day-One* · 15h Cloud',
+        note: 'Ultimate ($22.99/mo, rolled back from $29.99 in Apr 2026) includes Day-One* (excl. CoD), EA Play, Ubisoft+ Classics, Fortnite Crew, and 15 hrs/mo Cloud.'
+      }
+    };
+
+    const PRESETS = [
+      {
+        id: 'forever',
+        num: '01',
+        label: 'Forever-Game',
+        share: '33% US',
+        desc: 'Forever-Game / F2P Loyalist (~33% US · 0 new games/yr)',
+        values: { tier: 'essential', months: 12, dayOne: 0, sale: 0, dropped: 1, dayOnePrice: 70, salePrice: 20, dropValue: 5, mp: false, fn: false, ea: false, split: false, rewardsLevel: 0, ownershipWeight: false, customMonthly: null }
+      },
+      {
+        id: 'casual',
+        num: '02',
+        label: 'Sale-Buyer',
+        share: '30% US',
+        desc: 'Casual Sale-Buyer (~30% US · 1–2 games/yr)',
+        values: { tier: 'ultimate', months: 12, dayOne: 0, sale: 2, dropped: 2, dayOnePrice: 70, salePrice: 20, dropValue: 5, mp: false, fn: false, ea: false, split: false, rewardsLevel: 0, ownershipWeight: false, customMonthly: null }
+      },
+      {
+        id: 'quarterly',
+        num: '03',
+        label: 'Quarterly',
+        share: '22% US',
+        desc: 'Quarterly Value Engineer (~22% US · ~4 games/yr)',
+        values: { tier: 'ultimate', months: 12, dayOne: 2, sale: 2, dropped: 4, dayOnePrice: 70, salePrice: 20, dropValue: 5, mp: false, fn: false, ea: false, split: false, rewardsLevel: 0, ownershipWeight: false, customMonthly: null }
+      },
+      {
+        id: 'explorer',
+        num: '04',
+        label: 'Explorer',
+        share: '10% US',
+        desc: 'High-Volume Explorer (~10% US · ~12 games/yr)',
+        values: { tier: 'pc', months: 12, dayOne: 4, sale: 8, dropped: 10, dayOnePrice: 70, salePrice: 20, dropValue: 5, mp: false, fn: false, ea: false, split: false, rewardsLevel: 0, ownershipWeight: false, customMonthly: null }
+      },
+      {
+        id: 'hyper',
+        num: '05',
+        label: 'Enthusiast',
+        share: '4% US',
+        desc: 'Hyper-Enthusiast / Household Sharer (~4% US · 13+ games/yr)',
+        values: { tier: 'ultimate', months: 12, dayOne: 6, sale: 8, dropped: 12, dayOnePrice: 70, salePrice: 20, dropValue: 5, mp: true, fn: false, ea: false, split: true, rewardsLevel: 0, ownershipWeight: false, customMonthly: null }
+      },
+      {
+        id: 'pc_purist',
+        num: '06',
+        label: 'PC Burst-Sub',
+        share: '52% PC',
+        desc: 'PC Steam Purist (Burst-subs 3 months/yr for big drops)',
+        values: { tier: 'pc', months: 3, dayOne: 1, sale: 4, dropped: 3, dayOnePrice: 70, salePrice: 15, dropValue: 5, mp: false, fn: false, ea: false, split: false, rewardsLevel: 0, ownershipWeight: true, customMonthly: null }
+      }
+    ];
+
+    const state = {
+      activePreset: 'quarterly',
+      activeStep: '01',
+      tier: 'ultimate',
+      months: 12,
+      dayOne: 2,
+      sale: 2,
+      dropped: 4,
+      dayOnePrice: 70,
+      salePrice: 20,
+      dropValue: 5,
+      mp: false,
+      fn: false,
+      ea: false,
+      split: false,
+      rewardsLevel: 0,
+      ownershipWeight: false,
+      customMonthly: null
+    };
+
+    let chartInstance = null;
+    let lastSummaryText = '';
+
+    function fmtMoney(n) {
+      const abs = Math.abs(n);
+      return (n < 0 ? '-$' : '$') + Math.round(abs).toLocaleString('en-US');
+    }
+
+    function fmtMoneyExact(n) {
+      return '$' + Math.max(0, n).toFixed(2);
+    }
+
+    function updateSliderTrack(el) {
+      const min = Number(el.min);
+      const max = Number(el.max);
+      const val = Number(el.value);
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      el.style.background = `linear-gradient(to right, #3AD65A 0%, #3AD65A ${pct}%, #222925 ${pct}%, #222925 100%)`;
+    }
+
+    function setActiveStep(stepNum) {
+      state.activeStep = stepNum;
+      document.querySelectorAll('.step-block').forEach(el => {
+        el.classList.toggle('is-active', el.dataset.step === stepNum);
+      });
+      document.querySelectorAll('.step-pill-nav').forEach(a => {
+        const isCurrent = a.textContent.trim() === stepNum;
+        a.className = isCurrent
+          ? 'step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-limepop-400 text-ink-950 transition'
+          : 'step-pill-nav text-[11px] font-mono font-bold px-2.5 py-1 rounded-full text-ink-400 hover:text-cream-100 transition';
+      });
+    }
+
+    function getPopulationPercentile(totalFinished) {
+      if (totalFinished <= 0) return 'Bottom 33% of US buyers (0 new games/yr · Circana)';
+      if (totalFinished === 1) return 'Matches ~45% of US gamers (≤1 game/yr · Circana)';
+      if (totalFinished === 2) return 'Matches 63% US majority (≤2 games/yr · Circana)';
+      if (totalFinished <= 4) return 'Top 37% of US game buyers (Circana 2025)';
+      if (totalFinished <= 11) return 'Top 15% of US game buyers (Circana 2025)';
+      if (totalFinished === 12) return 'Top 14% of US game buyers (Circana 2025)';
+      return 'Top 4% hyper-enthusiast buyer (Circana 2025)';
+    }
+
+    function computeModel() {
+      const tier = TIERS[state.tier];
+      document.getElementById('custom-monthly-input').placeholder = tier.monthly.toFixed(2);
+      document.getElementById('clear-custom-rate-btn').classList.toggle('hidden', state.customMonthly === null);
+      const divisor = state.split ? 2 : 1;
+
+      const mpCredit = (state.mp && tier.perks.mp) ? 9.99 : 0;
+      const fnCredit = (state.fn && tier.perks.fn) ? 11.99 : 0;
+      const eaCredit = (state.ea && tier.perks.ea) ? 5.99 : 0;
+      const perkCreditMonthly = mpCredit + fnCredit + eaCredit;
+
+      const baseMonthlyRate = (state.customMonthly !== null && !Number.isNaN(state.customMonthly) && state.customMonthly >= 0) ? state.customMonthly : tier.monthly;
+      const grossSubAnnual = (baseMonthlyRate * state.months) / divisor;
+      const perkOffsetAnnual = (perkCreditMonthly * state.months) / divisor;
+      const rewardsCreditAnnual = (tier.rewardsCap * state.rewardsLevel * (state.months / 12)) / divisor;
+      const netSubAnnual = Math.max(0, grossSubAnnual - perkOffsetAnnual - rewardsCreditAnnual);
+      const effectiveMonthly = state.months > 0 ? netSubAnnual / state.months : 0;
+
+      const dayOneBuyCost = state.dayOne * state.dayOnePrice;
+      const saleBuyCost = state.sale * state.salePrice;
+      const dropValTotal = state.dropped * state.dropValue;
+
+      const ownershipFactor = state.ownershipWeight ? 0.75 : 1.0;
+      const totalBuyOutright = (dayOneBuyCost + saleBuyCost) * ownershipFactor + dropValTotal;
+      const outOfPocketDayOne = tier.dayOne ? 0 : dayOneBuyCost;
+      const totalSelectedPlanSpend = netSubAnnual + outOfPocketDayOne;
+
+      const netSavings = totalBuyOutright - totalSelectedPlanSpend;
+      const totalFinished = state.dayOne + state.sale;
+      const costPerGame = totalFinished > 0 ? totalSelectedPlanSpend / totalFinished : null;
+      const breakEvenUnit = tier.dayOne ? state.dayOnePrice : state.salePrice;
+      const breakEvenCount = breakEvenUnit > 0 ? netSubAnnual / breakEvenUnit : 0;
+
+      const burstTier = state.dayOne > 0 && !tier.dayOne ? TIERS.pc : tier;
+      const burstPerk = ((state.mp && burstTier.perks.mp ? 9.99 : 0) + (state.fn && burstTier.perks.fn ? 11.99 : 0) + (state.ea && burstTier.perks.ea ? 5.99 : 0));
+      const burstCost = Math.max(0, ((burstTier.monthly - burstPerk) * 3) / divisor);
+
+      const pcPerk = (state.ea ? 5.99 : 0);
+      const pcCost = Math.max(0, ((TIERS.pc.monthly - pcPerk) * state.months) / divisor);
+
+      const premPerk = (state.mp ? 9.99 : 0);
+      const premCost = Math.max(0, ((TIERS.premium.monthly - premPerk) * state.months) / divisor) + dayOneBuyCost;
+
+      const essPrepaidCost = Math.max(0, ((TIERS.essential.prepaidAnnual - (state.mp ? 9.99 * 12 : 0)) / divisor)) + dayOneBuyCost;
+
+      const candidates = [
+        { label: `Buy outright (${state.dayOne} AAA + ${state.sale} sale)`, cost: totalBuyOutright, key: 'buy' },
+        { label: `Burst-Sub 3 mos/yr on ${burstTier.name}`, cost: burstCost, key: 'burst' }
+      ];
+      if (state.tier !== 'pc') {
+        candidates.push({ label: `Switch to PC Game Pass ($13.99/mo)`, cost: pcCost, key: 'pc' });
+      }
+      if (state.tier === 'ultimate' && state.dayOne === 0) {
+        candidates.push({ label: `Downgrade to Premium ($14.99/mo)`, cost: premCost, key: 'premium' });
+      }
+      if (state.tier === 'essential' && state.months === 12) {
+        candidates.push({ label: `Prepaid 12-mo Essential card ($79.99/yr)`, cost: essPrepaidCost, key: 'ess_card' });
+      }
+
+      candidates.sort((a, b) => a.cost - b.cost);
+      const bestAlt = candidates[0];
+
+      return {
+        tier,
+        grossSubAnnual,
+        perkOffsetAnnual,
+        rewardsCreditAnnual,
+        netSubAnnual,
+        effectiveMonthly,
+        totalBuyOutright,
+        outOfPocketDayOne,
+        totalSelectedPlanSpend,
+        netSavings,
+        totalFinished,
+        costPerGame,
+        breakEvenCount,
+        breakEvenUnit,
+        burstCost,
+        pcCost,
+        bestAlt
+      };
+    }
+
+    function renderPresets() {
+      const container = document.getElementById('preset-container');
+      container.innerHTML = '';
+      PRESETS.forEach(p => {
+        const isActive = state.activePreset === p.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'text-left px-3.5 py-3 rounded-2xl bg-limepop-400 text-ink-950 border border-limepop-400 transition'
+          : 'text-left px-3.5 py-3 rounded-2xl bg-ink-900 hover:bg-ink-800 text-cream-100 border border-cream-100/12 transition';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="font-seismic text-xs font-extrabold ${isActive ? 'text-ink-950' : 'text-limepop-400'}">${p.num}</span>
+            <span class="text-[10px] font-mono ${isActive ? 'text-ink-900/80' : 'text-ink-400'}">${p.share}</span>
+          </div>
+          <div class="text-xs font-bold truncate">${p.label}</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.activePreset = p.id;
+          Object.assign(state, p.values);
+          setActiveStep('01');
+          syncInputsFromState();
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderTierGrid() {
+      const grid = document.getElementById('tier-grid');
+      grid.innerHTML = '';
+      Object.values(TIERS).forEach(t => {
+        const isSelected = state.tier === t.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'text-left p-3.5 rounded-2xl bg-ink-850 text-cream-100 border-2 border-limepop-400 transition'
+          : 'text-left p-3.5 rounded-2xl bg-ink-900 hover:bg-ink-850 text-cream-100 border border-cream-100/12 transition';
+        btn.innerHTML = `
+          <div class="flex items-baseline justify-between gap-1">
+            <span class="font-seismic text-sm font-bold tracking-tight">${t.name}</span>
+            <span class="text-xs font-mono font-bold ${isSelected ? 'px-1.5 py-0.5 rounded bg-limepop-400 text-ink-950' : 'text-limepop-400'}">$${t.monthly.toFixed(2)}</span>
+          </div>
+          <div class="text-[10px] ${isSelected ? 'text-cream-300' : 'text-ink-400'} mt-1.5 leading-snug">${t.tagline}</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.tier = t.id;
+          state.activePreset = null;
+          setActiveStep('02');
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+      document.getElementById('tier-note').textContent = TIERS[state.tier].note;
+    }
+
+    function syncInputsFromState() {
+      const sliders = [
+        ['months-slider', state.months],
+        ['dayone-slider', state.dayOne],
+        ['sale-slider', state.sale],
+        ['dropped-slider', state.dropped]
+      ];
+      sliders.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        el.value = val;
+        updateSliderTrack(el);
+      });
+      document.getElementById('perk-mp').checked = state.mp;
+      document.getElementById('perk-fn').checked = state.fn;
+      document.getElementById('perk-ea').checked = state.ea;
+      document.getElementById('split-household').checked = state.split;
+      document.getElementById('value-ownership').checked = state.ownershipWeight;
+      const customEl = document.getElementById('custom-monthly-input');
+      customEl.value = state.customMonthly !== null ? state.customMonthly : '';
+      customEl.placeholder = TIERS[state.tier].monthly.toFixed(2);
+      document.getElementById('clear-custom-rate-btn').classList.toggle('hidden', state.customMonthly === null);
+      updatePricePillsUI();
+      updateRewardsPillsUI();
+    }
+
+    function updateRewardsPillsUI() {
+      const tier = TIERS[state.tier];
+      const cap = tier.rewardsCap;
+      const noteEl = document.getElementById('rewards-cap-note');
+      if (cap > 0) {
+        const credited = Math.round(cap * state.rewardsLevel * (state.months / 12));
+        noteEl.textContent = credited > 0
+          ? `Crediting $${credited}/yr (max $${cap}/yr on ${tier.name})`
+          : `Up to $${cap}/yr on ${tier.name}`;
+      } else {
+        noteEl.textContent = 'No Rewards cap bonus on PC Game Pass';
+      }
+      document.querySelectorAll('.rewards-pill').forEach(btn => {
+        const lvl = Number(btn.dataset.rewardsLevel);
+        const active = state.rewardsLevel === lvl;
+        btn.className = active
+          ? 'rewards-pill px-2.5 py-1 text-[11px] font-mono font-bold rounded-full bg-limepop-400 text-ink-950 transition'
+          : 'rewards-pill px-2.5 py-1 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition';
+      });
+    }
+
+    function updatePricePillsUI() {
+      const map = { dayOne: state.dayOnePrice, sale: state.salePrice, drop: state.dropValue };
+      document.querySelectorAll('.price-pill').forEach(btn => {
+        const group = btn.dataset.priceGroup;
+        const val = Number(btn.dataset.price);
+        const active = map[group] === val;
+        btn.className = active
+          ? 'price-pill px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-limepop-400 text-ink-950 transition'
+          : 'price-pill px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full text-ink-400 hover:text-cream-100 transition';
+      });
+    }
+
+    function renderChart(m) {
+      const ctx = document.getElementById('comparison-chart').getContext('2d');
+      const labels = [
+        'Your Plan',
+        'Buy Outright',
+        'Burst (3 mo)',
+        state.tier === 'pc' ? 'Ultimate' : 'PC Pass'
+      ];
+      const altFourth = state.tier === 'pc'
+        ? Math.max(0, ((TIERS.ultimate.monthly - (state.mp ? 9.99 : 0) - (state.fn ? 11.99 : 0) - (state.ea ? 5.99 : 0)) * state.months) / (state.split ? 2 : 1))
+        : m.pcCost;
+
+      const dataVals = [
+        Math.round(m.totalSelectedPlanSpend),
+        Math.round(m.totalBuyOutright),
+        Math.round(m.burstCost),
+        Math.round(altFourth)
+      ];
+      const minVal = Math.min(...dataVals);
+      const colors = dataVals.map((v, idx) => {
+        if (v === minVal) return '#3AD65A'; // Luminous Mint = cheapest
+        if (idx === 0) return '#F7F6F2';    // Warm Off-White = your plan
+        return '#36403B';                   // Muted slate = reference bars
+      });
+
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = dataVals;
+        chartInstance.data.datasets[0].backgroundColor = colors;
+        chartInstance.update();
+        return;
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Annual Cost (USD)',
+            data: dataVals,
+            backgroundColor: colors,
+            borderRadius: 6,
+            borderSkipped: false,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0D0F0E',
+              titleColor: '#3AD65A',
+              bodyColor: '#F7F6F2',
+              padding: 10,
+              callbacks: {
+                label: (ctx) => ` $${ctx.parsed.y.toLocaleString('en-US')} / yr`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#E5E2D9', font: { family: 'Calibri, Carlito, sans-serif', size: 12 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(247, 246, 242, 0.08)' },
+              ticks: {
+                color: '#959E98',
+                font: { family: 'Calibri, Carlito, sans-serif', size: 12 },
+                callback: (val) => '$' + val
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      renderPresets();
+      renderTierGrid();
+
+      document.getElementById('months-val').textContent = `${state.months} mo`;
+      document.getElementById('dayone-val').textContent = `${state.dayOne} / yr`;
+      document.getElementById('sale-val').textContent = `${state.sale} / yr`;
+      document.getElementById('dropped-val').textContent = `${state.dropped} / yr`;
+
+      const tier = TIERS[state.tier];
+      const dayOneWarn = document.getElementById('dayone-warning');
+      if (!tier.dayOne && state.dayOne > 0) {
+        dayOneWarn.classList.remove('hidden');
+      } else {
+        dayOneWarn.classList.add('hidden');
+      }
+
+      document.getElementById('perk-mp-tag').textContent = tier.perks.mp
+        ? 'Active · Credits $9.99/mo on this tier'
+        : 'Not included on PC Game Pass';
+      document.getElementById('perk-fn-tag').textContent = tier.perks.fn
+        ? 'Active · Credits $11.99/mo on Ultimate'
+        : 'Ultimate only (uncredited on this tier)';
+      updateRewardsPillsUI();
+      document.getElementById('custom-monthly-input').placeholder = tier.monthly.toFixed(2);
+      document.getElementById('clear-custom-rate-btn').classList.toggle('hidden', state.customMonthly === null);
+      document.getElementById('perk-ea-tag').textContent = tier.perks.ea
+        ? 'Active · Credits $5.99/mo on this tier'
+        : 'PC & Ultimate only (uncredited on this tier)';
+
+      const m = computeModel();
+
+      const verdictBadge = document.getElementById('verdict-badge');
+      const verdictHeadline = document.getElementById('verdict-headline');
+      const verdictSubtext = document.getElementById('verdict-subtext');
+      const smartAltText = document.getElementById('smart-alt-text');
+
+      let verdictStatus = 'WORTH IT';
+      if (m.netSavings >= 15) {
+        verdictStatus = 'WORTH IT';
+        verdictBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-limepop-500 text-cream-100';
+        verdictBadge.textContent = 'WORTH IT';
+        verdictHeadline.textContent = `Saves ${fmtMoney(m.netSavings)}/yr`;
+        verdictSubtext.textContent = `Your ${m.tier.name} plan (${fmtMoney(m.totalSelectedPlanSpend)}/yr net) beats buying ${state.dayOne} Day-One + ${state.sale} sale games + ${state.dropped} demos (${fmtMoney(m.totalBuyOutright)}/yr).`;
+      } else if (m.netSavings > -15) {
+        verdictStatus = 'BREAK-EVEN';
+        verdictBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-ink-800 text-cream-100 border border-ink-700';
+        verdictBadge.textContent = 'BREAK-EVEN';
+        verdictHeadline.textContent = `Roughly even (${m.netSavings >= 0 ? '+' : ''}${fmtMoney(m.netSavings)}/yr)`;
+        verdictSubtext.textContent = `Right on the knife-edge. If permanent Steam ownership or modding matters most, buy on sale; if you enjoy guilt-free sampling, keep ${m.tier.name}.`;
+      } else {
+        verdictStatus = 'OVERPAYING';
+        verdictBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-ink-950 text-limepop-400 border border-ink-700';
+        verdictBadge.textContent = 'OVERPAYING';
+        verdictHeadline.textContent = `Overpaying ${fmtMoney(Math.abs(m.netSavings))}/yr`;
+        verdictSubtext.textContent = `At ${fmtMoney(m.totalSelectedPlanSpend)}/yr net, your yearly habits generate ${fmtMoney(m.totalBuyOutright)}/yr in real buying + demo value.`;
+      }
+
+      document.getElementById('effective-monthly').innerHTML = `${fmtMoneyExact(m.effectiveMonthly)}<span class="text-xs font-normal text-ink-400">/mo</span>`;
+      document.getElementById('percentile-badge').textContent = getPopulationPercentile(m.totalFinished);
+
+      if (m.bestAlt && m.bestAlt.cost < m.totalSelectedPlanSpend - 5) {
+        const altDiff = m.totalSelectedPlanSpend - m.bestAlt.cost;
+        smartAltText.textContent = `${m.bestAlt.label} (~${fmtMoney(m.bestAlt.cost)}/yr) saves you another ${fmtMoney(altDiff)}/yr.`;
+      } else {
+        smartAltText.textContent = `Your current setup (${m.tier.name} · ${state.months} mo/yr) is already the lowest-cost option for your habits.`;
+      }
+
+      document.getElementById('kpi-sub-cost').textContent = fmtMoney(m.totalSelectedPlanSpend);
+      const totalOffsets = m.perkOffsetAnnual + m.rewardsCreditAnnual;
+      document.getElementById('kpi-sub-note').textContent = `${state.months} mos${totalOffsets > 0 ? ` · -${fmtMoney(totalOffsets)}` : ''}${state.split ? ' · 50%' : ''}`;
+      document.getElementById('kpi-buy-val').textContent = fmtMoney(m.totalBuyOutright);
+      document.getElementById('kpi-buy-note').textContent = `${m.totalFinished} finished + ${state.dropped} demos`;
+      document.getElementById('kpi-breakeven').textContent = m.netSubAnnual <= 0
+        ? '0 games'
+        : `${m.breakEvenCount.toFixed(1)} ${tier.dayOne ? 'AAA' : 'sale'}`;
+      document.getElementById('kpi-breakeven-note').textContent = m.netSubAnnual <= 0
+        ? 'Covered by perks'
+        : `at $${m.breakEvenUnit}/game`;
+      document.getElementById('kpi-per-game').textContent = m.costPerGame === null ? 'N/A' : fmtMoneyExact(m.costPerGame);
+      document.getElementById('kpi-per-game-note').textContent = m.totalFinished === 0 ? '0 finished' : `across ${m.totalFinished}`;
+
+      lastSummaryText = [
+        `KeepOrCut v2 (2026 Xbox Game Pass Reality Check) — Verdict: ${verdictStatus}`,
+        `• Plan: ${m.tier.name} (${state.months} mo/yr${state.split ? ', 2-gamer household split' : ''}) → ${fmtMoney(m.totalSelectedPlanSpend)}/yr net (${fmtMoneyExact(m.effectiveMonthly)}/mo)`,
+        `• Habits: ${state.dayOne} Day-One AAA ($${state.dayOnePrice}) + ${state.sale} Sale/Indie ($${state.salePrice}) + ${state.dropped} Tried & Dropped ($${state.dropValue})${state.ownershipWeight ? ' [25% ownership discount]' : ''}${m.rewardsCreditAnnual > 0 ? ` [-${fmtMoney(m.rewardsCreditAnnual)} Rewards]` : ''} = ${fmtMoney(m.totalBuyOutright)}/yr real value`,
+        `• Result: ${m.netSavings >= 0 ? `Saves ${fmtMoney(m.netSavings)}/yr` : `Overpaying by ${fmtMoney(Math.abs(m.netSavings))}/yr`} | ${getPopulationPercentile(m.totalFinished)}`,
+        `• Best Move: ${smartAltText.textContent}`
+      ].join('\n');
+
+      renderChart(m);
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyVerdict() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryText)
+          .then(() => showToast('Verdict copied — ready for Reddit'))
+          .catch(() => fallbackCopy(lastSummaryText));
+      } else {
+        fallbackCopy(lastSummaryText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Verdict copied — ready for Reddit');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    ['months-slider', 'dayone-slider', 'sale-slider', 'dropped-slider'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        if (id === 'months-slider') { state.months = v; setActiveStep('02'); }
+        if (id === 'dayone-slider') { state.dayOne = v; setActiveStep('03'); }
+        if (id === 'sale-slider') { state.sale = v; setActiveStep('03'); }
+        if (id === 'dropped-slider') { state.dropped = v; setActiveStep('03'); }
+        state.activePreset = null;
+        updateSliderTrack(el);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.price-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const g = btn.dataset.priceGroup;
+        const v = Number(btn.dataset.price);
+        if (g === 'dayOne') state.dayOnePrice = v;
+        if (g === 'sale') state.salePrice = v;
+        if (g === 'drop') state.dropValue = v;
+        state.activePreset = null;
+        setActiveStep('03');
+        updatePricePillsUI();
+        renderAll();
+      });
+    });
+
+    ['perk-mp', 'perk-fn', 'perk-ea', 'split-household', 'value-ownership'].forEach(id => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        if (id === 'perk-mp') state.mp = e.target.checked;
+        if (id === 'perk-fn') state.fn = e.target.checked;
+        if (id === 'perk-ea') state.ea = e.target.checked;
+        if (id === 'split-household') state.split = e.target.checked;
+        if (id === 'value-ownership') state.ownershipWeight = e.target.checked;
+        state.activePreset = null;
+        setActiveStep('04');
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.rewards-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rewardsLevel = Number(btn.dataset.rewardsLevel);
+        state.activePreset = null;
+        setActiveStep('04');
+        updateRewardsPillsUI();
+      document.getElementById('custom-monthly-input').placeholder = tier.monthly.toFixed(2);
+      document.getElementById('clear-custom-rate-btn').classList.toggle('hidden', state.customMonthly === null);
+        renderAll();
+      });
+    });
+
+    document.getElementById('custom-monthly-input').addEventListener('input', (e) => {
+      const raw = e.target.value.trim();
+      state.customMonthly = raw === '' ? null : Math.max(0, Number(raw));
+      state.activePreset = null;
+      setActiveStep('02');
+      renderAll();
+    });
+
+    document.getElementById('clear-custom-rate-btn').addEventListener('click', () => {
+      state.customMonthly = null;
+      document.getElementById('custom-monthly-input').value = '';
+      setActiveStep('02');
+      renderAll();
+    });
+
+    document.getElementById('copy-verdict-btn').addEventListener('click', copyVerdict);
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      const def = PRESETS.find(p => p.id === 'quarterly');
+      state.activePreset = def.id;
+      Object.assign(state, def.values);
+      setActiveStep('01');
+      syncInputsFromState();
+      renderAll();
+      showToast('Reset to Quarterly Gamer preset');
+    });
+
+    syncInputsFromState();
+    renderAll();
+  </script>
+</body>
+</html>

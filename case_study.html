@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeepOrCut — Xbox PM Portfolio Case Study | Hemanth Katragadda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Calibri', 'Carlito', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['Calibri', 'Carlito', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            alabaster: {
+              50: '#EFEDE7',
+              100: '#F7F6F2',
+              200: '#E5E2D9',
+              300: '#D2CFC4',
+            },
+            carbon: {
+              950: '#0D0F0E',
+              900: '#151917',
+              850: '#1C2220',
+              800: '#232A27',
+              700: '#2E3531',
+              500: '#636B66',
+              400: '#959E98',
+            },
+            emeraldpop: {
+              300: '#67E883',
+              400: '#3AD65A',
+              500: '#107C10',
+              600: '#0C610C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #0D0F0E;
+      color: #F7F6F2;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      background-color: #0D0F0E;
+      background-image: radial-gradient(rgba(247, 246, 242, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    #read-progress {
+      transition: width 0.1s ease-out;
+    }
+    .scrum-net-fill {
+      position: relative;
+      flex: 1 1 auto;
+      margin-top: 16px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to top, rgba(58, 214, 90, 0.22) 0%, rgba(16, 124, 16, 0.16) 40%, rgba(16, 124, 16, 0.04) 70%, transparent 100%),
+        repeating-linear-gradient(0deg, rgba(58, 214, 90, 0.20) 0px, rgba(58, 214, 90, 0.20) 1px, transparent 1px, transparent 16px),
+        repeating-linear-gradient(90deg, rgba(58, 214, 90, 0.20) 0px, rgba(58, 214, 90, 0.20) 1px, transparent 1px, transparent 16px);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.15) 72%, rgba(0, 0, 0, 0) 92%);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.15) 72%, rgba(0, 0, 0, 0) 92%);
+    }
+    .asana-scroll::-webkit-scrollbar {
+      height: 7px;
+    }
+    .asana-scroll::-webkit-scrollbar-track {
+      background: #0D0F0E;
+      border-radius: 9999px;
+    }
+    .asana-scroll::-webkit-scrollbar-thumb {
+      background: #2E3531;
+      border-radius: 9999px;
+    }
+    .asana-scroll::-webkit-scrollbar-thumb:hover {
+      background: #3AD65A;
+    }
+    .asana-net-glow {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 360px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(ellipse at 100% 100%, rgba(58, 214, 90, 0.20) 0%, rgba(16, 124, 16, 0.14) 40%, transparent 72%),
+        repeating-linear-gradient(0deg, rgba(58, 214, 90, 0.16) 0px, rgba(58, 214, 90, 0.16) 1px, transparent 1px, transparent 16px),
+        repeating-linear-gradient(90deg, rgba(58, 214, 90, 0.16) 0px, rgba(58, 214, 90, 0.16) 1px, transparent 1px, transparent 16px);
+      -webkit-mask-image: radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 76%);
+      mask-image: radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 76%);
+    }
+    .hero-net-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 220px;
+      pointer-events: none;
+      border: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(ellipse at 100% 0%, rgba(58, 214, 90, 0.22) 0%, rgba(16, 124, 16, 0.14) 38%, transparent 72%),
+        repeating-linear-gradient(0deg, rgba(58, 214, 90, 0.18) 0px, rgba(58, 214, 90, 0.18) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(90deg, rgba(58, 214, 90, 0.18) 0px, rgba(58, 214, 90, 0.18) 1px, transparent 1px, transparent 14px);
+      -webkit-mask-image: radial-gradient(ellipse at 100% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.50) 36%, rgba(0, 0, 0, 0) 74%);
+      mask-image: radial-gradient(ellipse at 100% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.50) 36%, rgba(0, 0, 0, 0) 74%);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-alabaster-100 selection:bg-emeraldpop-400 selection:text-carbon-950">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-carbon-900 z-50">
+    <div id="read-progress" class="h-full bg-emeraldpop-400 w-0"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-1 z-40 bg-carbon-950/90 backdrop-blur-md border-b border-alabaster-100/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-15 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-emeraldpop-400 inline-block transition-transform group-hover:scale-125"></span>
+        <span class="text-base sm:text-lg font-bold tracking-tight text-alabaster-100">KeepOrCut</span>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emeraldpop-400/15 text-emeraldpop-400 border border-emeraldpop-400/30 font-bold">PM Case Study</span>
+      </a>
+
+      <nav class="flex items-center gap-1 sm:gap-2 text-xs font-bold overflow-x-auto">
+        <a href="#sec-01" class="hidden md:inline-block text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">01 Process</a>
+        <a href="#sec-02" class="text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">02 Data</a>
+        <a href="#sec-03" class="text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">03 Personas</a>
+        <a href="#sec-04" class="hidden sm:inline-block text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">04 PRD</a>
+        <a href="#sec-05" class="text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">05 v1.1</a>
+        <a href="#sec-06" class="hidden lg:inline-block text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">06 Launch</a>
+        <a href="#sec-07" class="hidden sm:inline-block text-carbon-400 hover:text-emeraldpop-400 px-2.5 py-1.5 rounded-full transition">07 Retro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
+
+    <!-- Hero Cover -->
+    <section class="relative overflow-hidden pt-12 pb-10 sm:pt-16 sm:pb-12 border-b border-alabaster-100/10">
+      <div class="hero-net-corner" aria-hidden="true"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <div class="inline-flex flex-wrap items-center gap-2 mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emeraldpop-500 text-alabaster-100">Xbox PM Portfolio</span>
+            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-carbon-900 border border-alabaster-100/15 text-carbon-400">Hemanth Katragadda</span>
+            
+          </div>
+          <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-alabaster-100 leading-[1.04]">
+            Shipping <span class="text-emeraldpop-400">KeepOrCut</span>: A Data-Backed Xbox Game Pass Reality Check.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-alabaster-300 leading-relaxed max-w-2xl">
+            How I directed parallel AI agents as a cross-functional PM team to reconcile US gamer population data with a 40-thread Reddit corpus, ship a single-screen 2026 subscription verdict tool, deploy it live, and iterate across v1.1 and v2.
+          </p>
+        </div>
+
+        <!-- Executive Snapshot Card (Slate-Grey Elevated v2) -->
+        <div class="lg:col-span-4 rounded-3xl bg-carbon-850 text-alabaster-100 overflow-hidden shadow-2xl border border-carbon-700">
+          <div class="h-1.5 w-full bg-emeraldpop-400"></div>
+          <div class="p-6 space-y-3.5 text-sm">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emeraldpop-400">Project Dossier</div>
+            <div class="flex justify-between gap-2 pb-2.5 border-b border-alabaster-100/10">
+              <span class="text-carbon-400">Role</span>
+              <span class="font-bold text-right">Product Manager</span>
+            </div>
+            <div class="flex justify-between gap-2 pb-2.5 border-b border-alabaster-100/10">
+              <span class="text-carbon-400">Product</span>
+              <span class="font-bold text-right text-emeraldpop-400">KeepOrCut (v2)</span>
+            </div>
+            <div class="flex justify-between gap-2 pb-2.5 border-b border-alabaster-100/10">
+              <span class="text-carbon-400">Research Scale</span>
+              <span class="font-bold text-right">40 Reddit Threads</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-carbon-400">Deployment</span>
+              <span class="font-bold text-right">Live Static Web App (Netlify)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Headline Metrics -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-carbon-900 border border-alabaster-100/12">
+          <div class="text-3xl sm:text-4xl font-bold text-emeraldpop-400">63%</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-alabaster-100 mt-1.5">US Gamers Buy ≤2 Games/Yr</div>
+          <p class="text-xs text-carbon-400 mt-1">Circana Q3 2025 US purchase distribution</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-carbon-900 border border-alabaster-100/12">
+          <div class="text-3xl sm:text-4xl font-bold text-alabaster-100">34M → 30M</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-alabaster-100 mt-1.5">Game Pass Sub Contraction</div>
+          <p class="text-xs text-carbon-400 mt-1">Feb 2024 peak vs. Jul 2026 WSJ/Kotaku report</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-carbon-900 border border-alabaster-100/12">
+          <div class="text-3xl sm:text-4xl font-bold text-emeraldpop-400">N = 40</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-alabaster-100 mt-1.5">Coded Reddit Threads</div>
+          <p class="text-xs text-carbon-400 mt-1">20 console + 20 PC/general threads analyzed</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emeraldpop-500 text-alabaster-100">
+          <div class="text-3xl sm:text-4xl font-bold">15 sec</div>
+          <div class="text-xs font-bold uppercase tracking-wider mt-1.5">Target Time-to-Verdict</div>
+          <p class="text-xs text-alabaster-100/90 mt-1">Zero login, 1-click US gamer presets, instant chart</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: AI-Orchestrated 6-Stage PM Methodology -->
+    <section id="sec-01" class="py-12 border-b border-alabaster-100/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">01</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Execution Model</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">Coordinating AI Agents as a Cross-Functional PM Team</h2>
+          </div>
+        </div>
+        <span class="text-xs text-carbon-400">Click any stage below to inspect outputs &amp; PM decisions</span>
+      </div>
+
+      <!-- Interactive Stage Selector -->
+      <div id="stage-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Stage Detail Panel -->
+      <div id="stage-detail" class="rounded-3xl bg-carbon-850 text-alabaster-100 p-6 sm:p-8 border border-carbon-700 shadow-xl mb-8">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Why Agile Scrum + Interactive Jira/Linear-Style Agent Sprint Board -->
+      <div class="rounded-3xl bg-carbon-900 border border-carbon-700 p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-6 border-b border-alabaster-100/10 items-start">
+          <div class="lg:col-span-7">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emeraldpop-400">Methodology · Agile Scrum Framework</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-alabaster-100 mt-1">Why We Chose Agile Scrum &amp; Parallel Agent Delegation</h3>
+            <p class="text-xs sm:text-sm text-carbon-400 mt-2 leading-relaxed">
+              Because 2026 Xbox pricing resets, Cloud caps, and community sentiment shifted quickly, locking a rigid upfront spec carried high rework risk. Structuring execution into <strong>three Scrum sprints</strong> allowed specialized AI agents to run in parallel while enforcing strict PM Definition-of-Done gates before advancing each sprint.
+            </p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
+            <div class="p-3.5 rounded-2xl bg-carbon-850 border border-carbon-700 text-center">
+              <div class="text-xl font-bold text-emeraldpop-400">3</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-carbon-400 mt-0.5">Active Sprints</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-carbon-850 border border-carbon-700 text-center">
+              <div class="text-xl font-bold text-alabaster-100">8</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-carbon-400 mt-0.5">AI Subagents</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-carbon-850 border border-carbon-700 text-center">
+              <div class="text-xl font-bold text-emeraldpop-400">31 pts</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-carbon-400 mt-0.5">9/10 Shipped</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asana Sprint Timeline Toolbar -->
+        <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-sprint="all" class="sprint-filter-btn px-3 py-1.5 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition">All Sprints (10)</button>
+            <button type="button" data-sprint="s1" class="sprint-filter-btn px-3 py-1.5 text-xs font-bold rounded-full bg-carbon-850 text-carbon-400 border border-carbon-700 hover:text-alabaster-100 transition">Sprint 1 · Discovery</button>
+            <button type="button" data-sprint="s2" class="sprint-filter-btn px-3 py-1.5 text-xs font-bold rounded-full bg-carbon-850 text-carbon-400 border border-carbon-700 hover:text-alabaster-100 transition">Sprint 2 · Build &amp; Launch</button>
+            <button type="button" data-sprint="s3" class="sprint-filter-btn px-3 py-1.5 text-xs font-bold rounded-full bg-carbon-850 text-carbon-400 border border-carbon-700 hover:text-alabaster-100 transition">Sprint 3 · Feedback &amp; v2</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-carbon-400 hidden sm:inline">Scroll horizontally · Click any bar for details</span>
+            <button id="asana-scroll-left" type="button" aria-label="Scroll sprint view left" class="w-7 h-7 rounded-full bg-carbon-850 border border-carbon-700 hover:border-emeraldpop-400 text-alabaster-200 hover:text-emeraldpop-400 flex items-center justify-center transition">
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="asana-scroll-right" type="button" aria-label="Scroll sprint view right" class="w-7 h-7 rounded-full bg-carbon-850 border border-carbon-700 hover:border-emeraldpop-400 text-alabaster-200 hover:text-emeraldpop-400 flex items-center justify-center transition">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Asana-Style Horizontal Scrollable Sprint Timeline (Gantt) -->
+        <div class="relative rounded-2xl bg-carbon-950 border border-carbon-700/80 overflow-hidden">
+          <div class="asana-net-glow" aria-hidden="true"></div>
+          <div id="asana-scroll-wrap" class="asana-scroll relative z-10 overflow-x-auto">
+            <div id="scrum-board" class="min-w-[960px]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Ticket Inspector Drawer -->
+        <div id="ticket-inspector" class="mt-4 p-4 rounded-2xl bg-carbon-850 border border-emeraldpop-400/35 text-xs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Dual-Source Data Analysis -->
+    <section id="sec-02" class="py-12 border-b border-alabaster-100/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">02</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Market &amp; User Research</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">Macro US Population Data vs. Coded Reddit Sentiment</h2>
+          </div>
+        </div>
+        <span class="text-xs text-carbon-400">Correcting enthusiast selection bias before writing a single line of code</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <!-- Chart 1: Circana Q3 2025 US Purchase Distribution -->
+        <div class="lg:col-span-6 rounded-3xl bg-carbon-850 text-alabaster-100 p-6 border border-carbon-700">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emeraldpop-400">Macro Population Anchor</div>
+              <h3 class="text-lg font-bold text-alabaster-100">US New Game Purchases Per Year</h3>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emeraldpop-400 text-carbon-950">Q3 2025 US Survey</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="circana-chart"></canvas>
+          </div>
+          <p class="mt-4 text-xs text-carbon-400 leading-relaxed">
+            <strong>63% of US gamers buy 2 or fewer new games per year</strong> (33% buy &lt;1, 12% buy ~1, 18% buy ~2), while only 14% buy 1+ new game per month. Grounding presets in US buyer data prevented us from building solely for Reddit power users.
+          </p>
+        </div>
+
+        <!-- Chart 2: Interactive Coded Reddit Corpus Toggle -->
+        <div class="lg:col-span-6 rounded-3xl bg-carbon-900 border border-alabaster-100/12 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emeraldpop-400">Coded Corpus (N = 40 Threads)</div>
+              <h3 id="reddit-chart-title" class="text-lg font-bold text-alabaster-100">Console Subreddits (n = 20)</h3>
+            </div>
+            <div class="inline-flex rounded-full bg-carbon-950 p-1 border border-alabaster-100/15">
+              <button type="button" data-corpus="console" class="corpus-btn px-3 py-1 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition">Console (20)</button>
+              <button type="button" data-corpus="pc" class="corpus-btn px-3 py-1 text-xs font-bold rounded-full text-carbon-400 hover:text-alabaster-100 transition">PC / Gen (20)</button>
+            </div>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="reddit-chart"></canvas>
+          </div>
+          <p id="reddit-chart-note" class="mt-4 text-xs text-carbon-400 leading-relaxed">
+            Across 12 <code>r/XboxGamePass</code> and 8 <code>r/xbox</code> threads, 55% discussed cancelling and 50% downgrading after the pricing resets, while 35% cited Microsoft Rewards/prepaid offsets and 30% relied on household sharing.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Key Research Insights -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-carbon-850 border border-carbon-700 text-alabaster-100">
+          <div class="text-3xl font-bold text-emeraldpop-400">10%</div>
+          <div class="text-xs font-bold uppercase tracking-wider mt-1.5">Playtime on 2026 New Releases</div>
+          <p class="text-xs text-carbon-400 mt-2 leading-relaxed">
+            Steam Replay 2026 showed 42% of playtime went to 1–7 yr old games and 46% to 8+ yr classics (median 4 games played/yr). Across PC &amp; console, 57% of hours go to 6+ yr old titles (Newzoo).
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-carbon-900 border border-alabaster-100/12">
+          <div class="text-3xl font-bold text-emeraldpop-400">5.7 vs. 3.7</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-alabaster-100 mt-1.5">The Sampling Illusion</div>
+          <p class="text-xs text-carbon-400 mt-2 leading-relaxed">
+            Xbox players touch 5.7 titles/mo vs. PlayStation's 3.7 (Ampere), while showing zero engagement lift on games played ≥2 hrs (Newzoo). That proved tried-and-dropped games deserve a ~$5 demo credit in KeepOrCut.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-emeraldpop-500 text-alabaster-100">
+          <div class="text-3xl font-bold">212.3M</div>
+          <div class="text-xs font-bold uppercase tracking-wider mt-1.5">US Gamers (ESA 2026, n=13,545)</div>
+          <p class="text-xs text-alabaster-100/90 mt-2 leading-relaxed">
+            Avg age 37 (53% M / 46% F); 52% play PC, 44% console, 73% mobile. 58% downloaded a free game, 43% bought a game, and 35% bought a subscription—confirming why F2P &amp; sale-buyers dominate the US base.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Data-Weighted Personas -->
+    <section id="sec-03" class="py-12 border-b border-alabaster-100/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">03</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Population-Weighted Segmentation</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">6 US Gamer Personas Built Directly Into Presets</h2>
+          </div>
+        </div>
+        <span class="text-xs text-carbon-400">Select a persona to view its US share, friction, and KeepOrCut verdict</span>
+      </div>
+
+      <div id="persona-pills" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="persona-card" class="rounded-3xl bg-carbon-900 border border-alabaster-100/15 p-6 sm:p-8">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 04: Pricing Truth, Competitive Audit & PRD Scope -->
+    <section id="sec-04" class="py-12 border-b border-alabaster-100/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">04</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Product Strategy &amp; PRD</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">2026 Pricing Baseline, Competitive Gaps &amp; Scope Discipline</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Xbox Game Pass Tiers Table -->
+      <div class="rounded-3xl bg-carbon-900 border border-alabaster-100/12 p-6 mb-6 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg font-bold text-alabaster-100">Current Xbox Game Pass Tiers (Verified US Pricing)</h3>
+          <span class="text-xs font-bold text-emeraldpop-400">Apr 21, 2026 Reset + Nov 2026 Cloud Caps</span>
+        </div>
+        <table class="w-full text-xs sm:text-sm text-left min-w-[600px]">
+          <thead>
+            <tr class="text-[11px] uppercase tracking-wider text-carbon-400 border-b border-alabaster-100/10">
+              <th class="pb-3 font-bold">Tier</th>
+              <th class="pb-3 font-bold">Monthly</th>
+              <th class="pb-3 font-bold">Annualized</th>
+              <th class="pb-3 font-bold">Day-One Access</th>
+              <th class="pb-3 font-bold">Cloud Cap &amp; Rewards Cap</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-alabaster-100/10 text-alabaster-200">
+            <tr>
+              <td class="py-3 font-bold text-alabaster-100">Essential</td>
+              <td class="py-3 font-bold">$9.99/mo</td>
+              <td class="py-3">$119.88 <span class="text-carbon-400">($79.99 Target card)</span></td>
+              <td class="py-3 text-carbon-400">No</td>
+              <td class="py-3">5 hrs/mo Cloud · Up to $25/yr Rewards · Online MP</td>
+            </tr>
+            <tr>
+              <td class="py-3 font-bold text-alabaster-100">PC Game Pass</td>
+              <td class="py-3 font-bold">$13.99/mo</td>
+              <td class="py-3">$167.88 <span class="text-carbon-400">(cut from $16.49)</span></td>
+              <td class="py-3 font-bold text-emeraldpop-400">Yes (excl. future CoD)</td>
+              <td class="py-3">No Cloud · EA Play · 300+ PC games</td>
+            </tr>
+            <tr>
+              <td class="py-3 font-bold text-alabaster-100">Premium</td>
+              <td class="py-3 font-bold">$14.99/mo</td>
+              <td class="py-3">$179.88</td>
+              <td class="py-3 text-carbon-400">Within 12 mos</td>
+              <td class="py-3">10 hrs/mo Cloud · Up to $50/yr Rewards · Online MP</td>
+            </tr>
+            <tr>
+              <td class="py-3 font-bold text-alabaster-100">Ultimate</td>
+              <td class="py-3 font-bold">$22.99/mo</td>
+              <td class="py-3">$275.88 <span class="text-carbon-400">(rolled back from $29.99)</span></td>
+              <td class="py-3 font-bold text-emeraldpop-400">Yes (excl. future CoD)</td>
+              <td class="py-3">15 hrs/mo Cloud (1440p) · Up to $100/yr Rewards · Fortnite Crew · EA Play · Ubisoft+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive PRD Scope Toggle -->
+      <div class="rounded-3xl bg-carbon-850 text-alabaster-100 p-6 sm:p-8 border border-carbon-700">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-alabaster-100/10">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emeraldpop-400">MVP Scope Discipline</div>
+            <h3 class="text-xl font-bold text-alabaster-100">What We Shipped vs. What We Cut</h3>
+          </div>
+          <div class="inline-flex rounded-full bg-carbon-950 p-1 border border-carbon-700">
+            <button type="button" data-scope="shipped" class="scope-btn px-4 py-1.5 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition">Shipped in v1</button>
+            <button type="button" data-scope="cut" class="scope-btn px-4 py-1.5 text-xs font-bold rounded-full text-carbon-400 hover:text-alabaster-100 transition">Intentionally Cut</button>
+          </div>
+        </div>
+        <div id="scope-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: Transparent Pre-Launch Red-Team & v1 -> v1.1 Iteration -->
+    <section id="sec-05" class="py-12 border-b border-alabaster-100/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">05</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Iteration &amp; RICE Prioritization</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">Feedback Agent Audits: KeepOrCut v1 → v1.1 → v2</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Research Integrity Callout -->
+      <div class="mb-6 p-4 rounded-2xl bg-emeraldpop-400/10 border border-emeraldpop-400/35 flex items-start gap-3">
+        <span class="w-6 h-6 rounded-full bg-emeraldpop-400 text-carbon-950 flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        </span>
+        <p class="text-xs sm:text-sm text-alabaster-100 leading-relaxed">
+          <strong>Methodological Transparency:</strong> Stage 5 was executed as a <strong>pre-launch synthetic persona red-team grounded in our real N = 40 coded Reddit corpus</strong> after Reddit's automated domain filter blocked live `.netlify.app` submissions. Zero fabricated user quotes or invented scores were used; every v1.1 change traces directly to documented corpus frequencies and verified 2026 Xbox pricing caps.
+        </p>
+      </div>
+
+      <!-- Interactive v1 -> v1.1 -> v2 Diff Tabs -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button type="button" data-iter="v2_feedback" class="iter-btn px-4 py-2 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition">v2 · Glare-Free Slate + Custom Rate (Shipped)</button>
+        <button type="button" data-iter="rewards" class="iter-btn px-4 py-2 text-xs font-bold rounded-full bg-carbon-900 text-carbon-400 border border-alabaster-100/15 hover:text-alabaster-100 transition">v1.1 · Microsoft Rewards Offset (Shipped)</button>
+        <button type="button" data-iter="ownership" class="iter-btn px-4 py-2 text-xs font-bold rounded-full bg-carbon-900 text-carbon-400 border border-alabaster-100/15 hover:text-alabaster-100 transition">v1.1 · Permanent Ownership (Shipped)</button>
+        <button type="button" data-iter="cloud" class="iter-btn px-4 py-2 text-xs font-bold rounded-full bg-carbon-900 text-carbon-400 border border-alabaster-100/15 hover:text-alabaster-100 transition">Deferred · Cloud Hours Cap (v2.1)</button>
+      </div>
+
+      <div id="iter-panel" class="rounded-3xl bg-carbon-850 text-alabaster-100 p-6 sm:p-8 border border-carbon-700">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 06: Distribution Reality & Design Evolution -->
+    <section id="sec-06" class="py-12 border-b border-alabaster-100/10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">06</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Shipped Product &amp; Distribution Reality</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">Visual Craft Evolution &amp; Live Launch Bottlenecks</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Design Evolution -->
+        <div class="lg:col-span-6 rounded-3xl bg-carbon-900 border border-alabaster-100/12 p-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400 mb-3">UI / Brand Iteration Log</div>
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-carbon-950 border border-alabaster-100/10">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-carbon-400">Draft A · Generic Dark Dashboard</span>
+                <span class="text-carbon-500">Rejected</span>
+              </div>
+              <p class="text-xs text-carbon-400 mt-1.5">Felt template-heavy and generic; lacked visual hierarchy between inputs and the final financial verdict.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-carbon-950 border border-alabaster-100/10">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-carbon-400">Draft B · Cream + Electric Lime ("PassCheck")</span>
+                <span class="text-carbon-500">Refined</span>
+              </div>
+              <p class="text-xs text-carbon-400 mt-1.5">Inverted to a dark canvas with a warm verdict dossier, introduced the continuous <code>01 → 05</code> progression rail, and tightened hero copy.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emeraldpop-500/15 border border-emeraldpop-400/40">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-emeraldpop-400">v2 · KeepOrCut (Glare-Free Carbon + Slate-Grey #1C2220 + Emerald)</span>
+                <span class="px-2 py-0.5 rounded-full bg-emeraldpop-400 text-carbon-950">Shipped</span>
+              </div>
+              <p class="text-xs text-alabaster-200 mt-1.5">Acted on Target Audience Feedback Agent critique: retired bright Alabaster card fills (17.79:1 contrast shock) in favor of elevated Slate-Grey (<code>#1C2220</code>, 14.95:1 WCAG AAA text, 8.43:1 Mint) and added Custom Effective Monthly Rate override.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Distribution Reality -->
+        <div class="lg:col-span-6 rounded-3xl bg-carbon-850 text-alabaster-100 p-6 border border-carbon-700">
+          <div class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400 mb-3">Live Deployment &amp; Channel Learning</div>
+          <h3 class="text-lg font-bold text-alabaster-100 mb-2">Hitting Reddit's Automated Domain Spam Filter</h3>
+          <p class="text-sm text-carbon-400 leading-relaxed mb-4">
+            We deployed KeepOrCut to a live public URL via <strong>Netlify Drop</strong> and prepared rule-compliant outreach for <code>r/XboxGamePass</code> (Rule 8) and <code>r/SideProject</code>. Live testing uncovered a real-world growth bottleneck:
+          </p>
+          <ul class="space-y-2.5 text-xs text-alabaster-200">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emeraldpop-500 text-alabaster-100 flex items-center justify-center shrink-0 font-bold">1</span>
+              <span><strong>Subdomain Filtering:</strong> Reddit's site-wide spam filter auto-removed <code>.netlify.app</code> links within seconds across both gaming and builder communities, and throttled Modmail delivery.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emeraldpop-500 text-alabaster-100 flex items-center justify-center shrink-0 font-bold">2</span>
+              <span><strong>Immediate Mitigation Plan:</strong> Pair launches with a custom domain (<code>keeporcut.com</code>), lead with an image-first Verdict Dossier screenshot on Reddit, and cross-post on zero-filter channels (Show HN, Indie Hackers, and direct 5-person guerrilla tests).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emeraldpop-500 text-alabaster-100 flex items-center justify-center shrink-0 font-bold">3</span>
+              <span><strong>Zero Fabrication Principle:</strong> Documented the channel friction candidly and ran a transparently labeled pre-launch red-team to ship v1.1 cleanly.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: PM Retrospective & v1.2 Roadmap -->
+    <section id="sec-07" class="py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-emeraldpop-400 text-carbon-950 text-sm font-bold flex items-center justify-center shrink-0">07</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Reflection &amp; Next Horizon</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-alabaster-100">PM Retrospective &amp; v1.2 Roadmap</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="p-6 rounded-2xl bg-carbon-900 border border-alabaster-100/12">
+          <div class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400 mb-2">What Worked Well</div>
+          <ul class="space-y-2 text-xs text-alabaster-200 leading-relaxed">
+            <li>• <strong>Parallel AI Subagents:</strong> Ran pricing audits, competitive research, and 40-thread Reddit coding in parallel without sacrificing primary-source depth.</li>
+            <li>• <strong>Dual-Source Rigor:</strong> Pairing US population &amp; Steam macro stats with Reddit threads caught power-user skew early.</li>
+            <li>• <strong>Brutal Scope Cuts:</strong> Zero login and 1-click presets preserved a true 15-second Time-to-Verdict.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-carbon-900 border border-alabaster-100/12">
+          <div class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400 mb-2">What I'd Change Next Time</div>
+          <ul class="space-y-2 text-xs text-alabaster-200 leading-relaxed">
+            <li>• <strong>Custom Domain First:</strong> Register a clean domain before launch day to clear Reddit's automated domain spam filter.</li>
+            <li>• <strong>Lightweight Telemetry:</strong> Add privacy-first event tracking (preset clicks, copy-verdict rate, tier mix) before sharing publicly.</li>
+            <li>• <strong>Parallel Guerrilla Recruitment:</strong> Line up 5 live testers during Stage 2 so live usability testing runs alongside deployment.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-carbon-850 text-alabaster-100 border border-carbon-700">
+          <div class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400 mb-2">v2.1 Next Horizon</div>
+          <ul class="space-y-2 text-xs text-alabaster-200 leading-relaxed">
+            <li>• <strong>Live Guerrilla Validation (n = 5–10):</strong> Collect real 1–5 accuracy scores and renewal-decision shifts on v1.1.</li>
+            <li>• <strong>Cloud Hours Cap Check:</strong> Lightweight alert for heavy Cloud gamers exceeding the 5h / 10h / 15h Nov 2026 caps.</li>
+            <li>• <strong>Multi-Subscription Mode:</strong> Expand KeepOrCut to compare PS Plus Extra/Premium and EA Play Pro side by side.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Verified Sources Ledger -->
+      <div class="rounded-3xl bg-carbon-900 border border-alabaster-100/12 p-6">
+        <div class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400 mb-3">Verified Primary Sources</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <a href="https://news.xbox.com/en-us/2026/04/21/xbox-game-pass-update/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Xbox Wire — Apr 21, 2026 Pricing Reset</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://news.xbox.com/en-us/2026/09/03/xbox-cloud-gaming-changes/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Xbox Wire — Sep 3, 2026 Cloud Caps</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://www.eurogamer.net/if-you-buy-more-than-two-new-games-a-year-youre-in-the-minority-new-report-reveals" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Q3 2025 US Game Buyer Distribution Report</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://www.eurogamer.net/steam-replay-2026-new-releases-10-percent-playtime" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Steam Replay 2026 (10% New Releases)</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://www.ampereanalysis.com/insight/xbox-users-play-more-games-than-playstation-or-steam-users" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Ampere Analysis — Monthly Titles Touched</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://thisweekinvideogames.com/news/newzoo-global-games-market-report-2025-xbox-game-pass-engagement/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Newzoo — Game Pass ≥2 Hr Engagement</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://www.theesa.com/two-thirds-of-americans-play-video-games-every-week-according-tonew-report-from-the-entertainment-software-association/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>ESA 2026 Essential Facts (n = 13,545)</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://kotaku.com/game-pass-is-reportedly-back-down-to-30-million-subscribers-2000712971" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>WSJ / Kotaku — ~30M Subscribers (2026)</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+          <a href="https://www.steampageanalyzer.com/blog/steam-discount-strategy" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-carbon-950 border border-alabaster-100/10 hover:border-emeraldpop-400/50 text-alabaster-200 hover:text-emeraldpop-400 transition flex items-center justify-between gap-2">
+            <span>Steam Discount &amp; Sale Benchmarks</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t border-alabaster-100/10 text-xs text-carbon-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span>KeepOrCut PM Portfolio Case Study · Hemanth Katragadda</span>
+    <span>KeepOrCut · Xbox PM Portfolio</span>
+  </footer>
+
+  <script>
+    // 1. Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('read-progress').style.width = pct + '%';
+    });
+
+    // 2. Interactive 6-Stage PM Execution Timeline
+    const STAGES = [
+      {
+        num: '01',
+        short: 'Discovery',
+        title: 'Stage 01 — Market Research & Competitive Audit',
+        agents: '3 Parallel Subagents (Pricing Analyst, Competitive Auditor, Community Policy Researcher)',
+        summary: 'Verified April 21, 2026 US Xbox Game Pass pricing resets, November 2026 Cloud caps, Steam sale discount curves, 6 competing calculators, and subreddit self-promotion rules.',
+        decision: 'Identified the core UVP gap: existing calculators priced games at full $70 MSRP and ignored burst-subscribing, tried-and-dropped demo value, and perk bloat.'
+      },
+      {
+        num: '02',
+        short: 'Data & PRD',
+        title: 'Stage 02 — Population Data, N=40 Reddit Corpus & PRD',
+        agents: '4 Parallel Data-Mining Subagents (Macro US Datasets + Console & PC Reddit Coders)',
+        summary: 'Reconciled US game-buyer survey data, ESA 2026, Steam Replay 2026, Ampere, and Newzoo against 40 coded Reddit threads (20 console, 20 PC/general) to quantify selection bias and define 6 population-weighted personas.',
+        decision: 'Locked a strict 1-page PRD centered on 1-click population presets, a US buyer percentile badge, a 2-gamer household split toggle, and a 15-second Time-to-Verdict.'
+      },
+      {
+        num: '03',
+        short: 'Build & UX',
+        title: 'Stage 03 — Iterative Web Build, Brand & QA',
+        agents: 'Frontend Engineering + Visual QA Render Loop',
+        summary: 'Built a zero-backend, single-file interactive web app with Chart.js cost comparison and Reddit verdict export. Iterated across 3 design rounds to land on KeepOrCut with Carbon, Alabaster, Xbox Emerald, and Calibri.',
+        decision: 'Eliminated visual noise (eyebrow clutter, legacy ex-Core/ex-Standard labels) and verified zero console errors and WCAG-grade contrast across desktop and mobile.'
+      },
+      {
+        num: '04',
+        short: 'Deploy',
+        title: 'Stage 04 — Live Static Deployment & Reddit Launch Attempt',
+        agents: 'Release Ops + Community Compliance Drafting',
+        summary: 'Published KeepOrCut live on Netlify Drop and prepared rule-compliant Modmail and quantified feedback questions (1–5 accuracy score, renewal shift, #1 missing factor).',
+        decision: 'Encountered Reddit’s automated `.netlify.app` spam filter across both r/XboxGamePass and r/SideProject; logged the distribution bottleneck candidly and declined fabricating feedback.'
+      },
+      {
+        num: '05',
+        short: 'v1.1 Loop',
+        title: 'Stage 05 — Pre-Launch Synthetic Red-Team & Ship v1.1',
+        agents: 'Adversarial Persona Audit + RICE Prioritization',
+        summary: 'Audited KeepOrCut v1 against the highest-frequency themes in our real N=40 Reddit corpus, scoring 3 gaps via RICE and shipping the top 2 directly into v1.1.',
+        decision: 'Shipped tier-capped Microsoft Rewards offsets ($25/$50/$100) and a 25% Permanent Ownership weighting toggle; disciplinedly deferred a dedicated Cloud hours slider to v1.2.'
+      },
+      {
+        num: '06',
+        short: 'Case Study',
+        title: 'Stage 06 — Executive PM Portfolio Case Study',
+        agents: 'Portfolio Packaging & Data Visualization',
+        summary: 'Synthesized every verified dataset, persona, PRD cut, design iteration, distribution lesson, and v1.1 upgrade into this interactive executive report.',
+        decision: 'Matched KeepOrCut’s exact visual design system so the live product and the portfolio narrative read as one cohesive Xbox PM deliverable.'
+      }
+    ];
+
+    let activeStageIdx = 0;
+
+    function renderStages() {
+      const tabs = document.getElementById('stage-tabs');
+      tabs.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const active = idx === activeStageIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'text-left p-3.5 rounded-2xl bg-emeraldpop-400 text-carbon-950 border border-emeraldpop-400 transition'
+          : 'text-left p-3.5 rounded-2xl bg-carbon-900 hover:bg-carbon-800 text-alabaster-100 border border-alabaster-100/12 transition';
+        btn.innerHTML = `
+          <div class="text-xs font-bold ${active ? 'text-carbon-950' : 'text-emeraldpop-400'}">${st.num}</div>
+          <div class="text-sm font-bold mt-0.5 truncate">${st.short}</div>
+        `;
+        btn.addEventListener('click', () => {
+          activeStageIdx = idx;
+          renderStages();
+        });
+        tabs.appendChild(btn);
+      });
+
+      const cur = STAGES[activeStageIdx];
+      document.getElementById('stage-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-alabaster-100/10">
+          <h3 class="text-xl font-bold text-alabaster-100">${cur.title}</h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emeraldpop-400 text-carbon-950">${cur.agents}</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-carbon-400 mb-1.5">Execution Summary</div>
+            <p class="text-sm text-alabaster-200 leading-relaxed">${cur.summary}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emeraldpop-500/15 border border-emeraldpop-400/30">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emeraldpop-400 mb-1.5">Key PM Decision Gate</div>
+            <p class="text-sm text-alabaster-100 leading-relaxed font-medium">${cur.decision}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Chart 1: Q3 2025 US Buyer Data US Buyer Distribution
+    function initCircanaChart() {
+      const ctx = document.getElementById('circana-chart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['<1 / yr', '~1 / yr', '~2 / yr', '~4 / yr', '~12 / yr', '13+ / yr'],
+          datasets: [{
+            label: '% of US Gamers',
+            data: [33, 12, 18, 22, 10, 4],
+            backgroundColor: ['#3AD65A', '#3AD65A', '#3AD65A', '#F7F6F2', '#47524C', '#47524C'],
+            borderRadius: 6,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0D0F0E',
+              titleColor: '#3AD65A',
+              bodyColor: '#F7F6F2',
+              callbacks: { label: (c) => ` ${c.parsed.y}% of US gamers` }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#E5E2D9', font: { family: 'Calibri, Carlito, sans-serif', size: 12 } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 40,
+              grid: { color: 'rgba(247, 246, 242, 0.08)' },
+              ticks: {
+                color: '#959E98',
+                font: { family: 'Calibri, Carlito, sans-serif', size: 12 },
+                callback: (v) => v + '%'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 4. Chart 2: Coded N=40 Reddit Corpus (Interactive Console vs PC Toggle)
+    const CORPUS_DATA = {
+      console: {
+        title: 'Console Subreddits (n = 20: r/XboxGamePass & r/xbox)',
+        labels: ['Cancelling Sub', 'Downgrading Tier', 'Rewards / Prepaid', 'Bundle Bloat', 'Household Sharing', 'Cloud Cap Backlash', 'Burst / Demo / CoD'],
+        values: [55, 50, 35, 35, 30, 20, 15],
+        note: 'Across 12 r/XboxGamePass and 8 r/xbox threads, 55% discussed cancelling and 50% downgrading after pricing resets, while 35% cited Microsoft Rewards/prepaid offsets and 30% relied on household sharing.'
+      },
+      pc: {
+        title: 'PC & General Subreddits (n = 20: r/pcgaming, r/gaming, r/patientgamers)',
+        labels: ['Ownership / Deck / Mods', 'Sub Fatigue', 'Steam Sales Beat GP', 'Try & Drop Demo Value', 'Burst-Subbing', 'F2P / Forever-Game', 'Xbox PC App Friction'],
+        values: [100, 90, 85, 70, 65, 60, 40],
+        note: 'Across 10 r/pcgaming, 9 r/gaming, and 1 r/patientgamers threads, 100% emphasized permanent ownership, Steam Deck, or modding, while 85% argued Steam sales beat year-round subscriptions.'
+      }
+    };
+
+    let redditChart = null;
+    function renderRedditChart(key) {
+      const cfg = CORPUS_DATA[key];
+      document.getElementById('reddit-chart-title').textContent = cfg.title;
+      document.getElementById('reddit-chart-note').textContent = cfg.note;
+
+      document.querySelectorAll('.corpus-btn').forEach(btn => {
+        const active = btn.dataset.corpus === key;
+        btn.className = active
+          ? 'corpus-btn px-3 py-1 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition'
+          : 'corpus-btn px-3 py-1 text-xs font-bold rounded-full text-carbon-400 hover:text-alabaster-100 transition';
+      });
+
+      const ctx = document.getElementById('reddit-chart').getContext('2d');
+      if (redditChart) {
+        redditChart.data.labels = cfg.labels;
+        redditChart.data.datasets[0].data = cfg.values;
+        redditChart.update();
+        return;
+      }
+
+      redditChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: cfg.labels,
+          datasets: [{
+            label: '% of Threads',
+            data: cfg.values,
+            backgroundColor: '#3AD65A',
+            borderRadius: 5,
+            maxBarThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#F7F6F2',
+              titleColor: '#0D0F0E',
+              bodyColor: '#107C10',
+              callbacks: { label: (c) => ` ${c.parsed.x}% of threads` }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: 'rgba(247, 246, 242, 0.08)' },
+              ticks: {
+                color: '#959E98',
+                font: { family: 'Calibri, Carlito, sans-serif', size: 11 },
+                callback: (v) => v + '%'
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#F7F6F2', font: { family: 'Calibri, Carlito, sans-serif', size: 12 } }
+            }
+          }
+        }
+      });
+    }
+
+    // 5. Interactive 6-Persona Switcher
+    const PERSONAS = [
+      {
+        num: '01',
+        name: 'Forever-Game Loyalist',
+        share: '~33% US',
+        habits: '0 new games bought/yr · Plays F2P / live-service titles (Fortnite, Warzone, Rocket League)',
+        tier: 'Essential ($9.99/mo or $79.99/yr prepaid card)',
+        pain: 'Paying for Ultimate or Premium catalogs they never touch simply to keep console online multiplayer.',
+        verdict: 'OVERPAYING on Ultimate → Save $196/yr by dropping to a prepaid Essential card (or $0 on F2P-only titles).'
+      },
+      {
+        num: '02',
+        name: 'Casual Sale-Buyer',
+        share: '~30% US',
+        habits: '1–2 games finished/yr · Waits for 50–75% Steam or Xbox sales ($15–$25 each)',
+        tier: 'Ultimate ($275.88/yr) vs. Outright ($40–$50/yr)',
+        pain: 'Recurring monthly billing quietly outpaces actual yearly buying by 4–6x.',
+        verdict: 'OVERPAYING by ~$226/yr → Cancel year-round sub and buy 2 games outright on seasonal sales.'
+      },
+      {
+        num: '03',
+        name: 'Quarterly Value Engineer',
+        share: '~22% US',
+        habits: '2 Day-One AAA + 2 sale/indie games + 4 tried-and-dropped demos/yr (~4 games/yr = Steam median)',
+        tier: 'Ultimate 12 mos ($276/yr) vs. Burst-Sub 3 mos ($69/yr)',
+        pain: 'Sits right on the value boundary where a full-year Ultimate sub overpays by ~$76/yr.',
+        verdict: 'OVERPAYING $76/yr → Burst-subbing 3 months/yr on Ultimate (or applying Max Rewards) flips the math cleanly.'
+      },
+      {
+        num: '04',
+        name: 'High-Volume Explorer',
+        share: '~10% US',
+        habits: '4 Day-One AAA + 8 sale/indie games + 10 tried-and-dropped demos/yr (~12 games/yr)',
+        tier: 'PC Game Pass ($13.99/mo = $167.88/yr)',
+        pain: 'Wants guilt-free genre discovery without dropping $450+ per year on individual store purchases.',
+        verdict: 'WORTH IT — Saves $320+/yr even when applying realistic Steam sale benchmarks.'
+      },
+      {
+        num: '05',
+        name: 'Hyper-Enthusiast / Sharer',
+        share: '~4% US',
+        habits: '6 Day-One AAA + 8 sale games + 12 demos/yr · Splits Home Xbox across 2 household gamers',
+        tier: 'Ultimate split 50/50 (~$138/yr effective)',
+        pain: 'Vocal majority on Reddit despite representing the top 4% of US game buyers.',
+        verdict: 'WORTH IT — Household sharing halves effective monthly cost, generating $500+/yr in net savings.'
+      },
+      {
+        num: '06',
+        name: 'PC Steam Purist (Burst-Sub)',
+        share: '52% US Play PC (ESA)',
+        habits: '1 Day-One AAA + 4 Steam sale picks ($15) + 3 demos · Values Steam Deck & modding (25% ownership weight)',
+        tier: 'PC Game Pass 3 mos/yr ($42/yr)',
+        pain: 'Hates paying year-round for a rented Xbox PC App library when Steam sales are permanent.',
+        verdict: 'WORTH IT via 3-month burst-subbing ($42/yr) for big Day-One drops while buying keepers on Steam.'
+      }
+    ];
+
+    let activePersonaIdx = 2; // Default to Quarterly Value Engineer
+    function renderPersonas() {
+      const pills = document.getElementById('persona-pills');
+      pills.innerHTML = '';
+      PERSONAS.forEach((p, idx) => {
+        const active = idx === activePersonaIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'text-left p-3.5 rounded-2xl bg-emeraldpop-400 text-carbon-950 border border-emeraldpop-400 transition'
+          : 'text-left p-3.5 rounded-2xl bg-carbon-900 hover:bg-carbon-800 text-alabaster-100 border border-alabaster-100/12 transition';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+            <span class="${active ? 'text-carbon-950' : 'text-emeraldpop-400'}">${p.num}</span>
+            <span class="${active ? 'text-carbon-900/80' : 'text-carbon-400'}">${p.share.split(' ')[0]}</span>
+          </div>
+          <div class="text-xs font-bold truncate">${p.name}</div>
+        `;
+        btn.addEventListener('click', () => {
+          activePersonaIdx = idx;
+          renderPersonas();
+        });
+        pills.appendChild(btn);
+      });
+
+      const p = PERSONAS[activePersonaIdx];
+      document.getElementById('persona-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-alabaster-100/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldpop-400">Persona ${p.num} · ${p.share}</span>
+            <h3 class="text-2xl font-bold text-alabaster-100 mt-0.5">${p.name}</h3>
+          </div>
+          <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-carbon-950 border border-emeraldpop-400/40 text-emeraldpop-400">${p.tier}</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+          <div class="p-4 rounded-2xl bg-carbon-950 border border-alabaster-100/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-carbon-400 mb-1.5">Yearly Gaming Habits</div>
+            <p class="text-alabaster-200 text-xs leading-relaxed">${p.habits}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-carbon-950 border border-alabaster-100/10">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-carbon-400 mb-1.5">Core Friction</div>
+            <p class="text-alabaster-200 text-xs leading-relaxed">${p.pain}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emeraldpop-500 text-alabaster-100">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-alabaster-100/80 mb-1.5">KeepOrCut Verdict</div>
+            <p class="text-xs font-bold leading-relaxed">${p.verdict}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. Interactive PRD Scope Toggle
+    const SCOPE_DATA = {
+      shipped: [
+        { title: '1-Click US Population Presets', desc: 'Six data-backed starting points so users get a realistic verdict in 15 seconds without guessing.' },
+        { title: 'Real Sale & Demo Value Controls', desc: 'Separates $70 Day-One launches from $15–$35 Steam/Xbox sales and $5 tried-and-dropped demos.' },
+        { title: 'Burst-Subbing + Household Split', desc: 'Models 1–12 month burst cadences and 50% Home Xbox household sharing directly in the verdict.' },
+        { title: 'Zero-Bloat Perk Offsets & Reddit Export', desc: 'Credits only perks the user already buys (MP, Fortnite Crew, EA Play) and copies a clean comment summary.' }
+      ],
+      cut: [
+        { title: 'User Accounts & Saved Profiles', desc: 'Cut to eliminate signup friction and keep Time-to-Verdict under 15 seconds.' },
+        { title: 'Live Steam / Xbox Library Scraping', desc: 'Cut because OAuth + private profile errors break quick casual checks and add backend latency.' },
+        { title: 'Multi-Currency / 20+ Country Matrix', desc: 'Scoped strictly to verified April 2026 US USD pricing for v1 accuracy; international tables queued for v2.' },
+        { title: 'Dedicated Cloud Hours Slider', desc: 'Deferred to v1.2 (20% console corpus signal) so single-screen simplicity stays intact.' }
+      ]
+    };
+
+    function renderScope(key) {
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        const active = btn.dataset.scope === key;
+        btn.className = active
+          ? 'scope-btn px-4 py-1.5 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition'
+          : 'scope-btn px-4 py-1.5 text-xs font-bold rounded-full text-carbon-400 hover:text-alabaster-100 transition';
+      });
+      const items = SCOPE_DATA[key];
+      document.getElementById('scope-grid').innerHTML = items.map(it => `
+        <div class="p-4 rounded-2xl bg-carbon-800 border border-carbon-700">
+          <div class="text-sm font-bold text-alabaster-100">${it.title}</div>
+          <p class="text-xs text-carbon-400 mt-1.5 leading-relaxed">${it.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // 7. Interactive v1 -> v1.1 Diff Panel
+    const ITER_DATA = {
+      v2_feedback: {
+        badge: 'SHIPPED IN v2',
+        title: 'Glare-Free Slate-Grey Grading (#1C2220) + Custom Effective Monthly Rate',
+        signal: 'Target Audience Feedback Agent (3 Gamer Personas)',
+        before: 'v1.1 paired dark Carbon (#0D0F0E) and Graphite (#151917) with a bright Alabaster (#F7F6F2) Verdict Dossier (17.79:1 contrast shock) and hardcoded MSRP tiers ($22.99 Ultimate, $14.99 Premium, $13.99 PC).',
+        after: 'Retired all bright white card fills in favor of elevated Slate-Grey (#1C2220, 14.95:1 WCAG AAA text, 8.43:1 Mint) and added an inline Custom Effective Rate ($/mo) override in Step 02 for prepaid cards, Costco/Target deals, and stacked conversions.',
+        impact: 'Eliminated OLED/night-mode glare across both KeepOrCut and this Case Study while unlocking exact math for deal stackers.'
+      },
+      rewards: {
+        badge: 'SHIPPED IN v1.1',
+        title: 'Microsoft Rewards Credit (Tier-Capped to Apr 2026 Official Limits)',
+        signal: '35% of Console Reddit Threads (7/20)',
+        before: 'v1 credited only monthly perks (Online MP, Fortnite Crew, EA Play). Disciplined console gamers earning up to $100/yr in Microsoft Rewards saw an inflated Ultimate cost ($275.88/yr).',
+        after: 'Added a compact $0 / 50% / Max Rewards selector in Step 04 that automatically enforces verified Apr 2026 tier caps ($25 Essential, $0 PC, $50 Premium, $100 Ultimate) and prorates by months subscribed.',
+        impact: 'Flips a Quarterly Value Engineer on Ultimate with Max Rewards from Overpaying ($76/yr) to Worth It (+$24/yr) in one click.'
+      },
+      ownership: {
+        badge: 'SHIPPED IN v1.1',
+        title: 'Permanent Ownership / Steam Deck Weighting (25% Rental Haircut)',
+        signal: '100% of PC & General Reddit Threads (20/20)',
+        before: 'v1 treated a rented Game Pass playthrough and a permanently owned Steam copy as 1-to-1 equal, understating why PC/Steam Deck/modding players still buy on sale.',
+        after: 'Added an opt-in "Value Permanent Ownership" toggle in Step 04 (default ON for the 06 PC Burst-Sub preset) applying a transparent 25% rental-vs-ownership adjustment to equivalent buying value.',
+        impact: 'Makes KeepOrCut immediately credible to PC and patient-gamer cohorts while keeping pure cash math as the clean default.'
+      },
+      cloud: {
+        badge: 'DEFERRED TO v1.2',
+        title: 'Dedicated Cloud Gaming Hours Calculator (Nov 2026 Caps)',
+        signal: '20% of Console Reddit Threads (4/20)',
+        before: 'Nov 2026 Cloud caps (5h Essential, 10h Premium, 15h Ultimate) are displayed in tier taglines and the Step 05 table, without an interactive hours slider.',
+        after: 'Deferred via RICE (lower reach + medium UI effort) to avoid adding a 5th slider to Step 03. Queued for v1.2 as a lightweight alert badge for Cloud-first players.',
+        impact: 'Protected KeepOrCut’s 15-second simplicity and avoided feature creep for the 80% of users who primarily play locally.'
+      }
+    };
+
+    function renderIter(key) {
+      document.querySelectorAll('.iter-btn').forEach(btn => {
+        const active = btn.dataset.iter === key;
+        btn.className = active
+          ? 'iter-btn px-4 py-2 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition'
+          : 'iter-btn px-4 py-2 text-xs font-bold rounded-full bg-carbon-900 text-carbon-400 border border-alabaster-100/15 hover:text-alabaster-100 transition';
+      });
+      const d = ITER_DATA[key];
+      const badgeClass = d.badge.includes('SHIPPED')
+        ? 'bg-emeraldpop-500 text-alabaster-100'
+        : 'bg-carbon-950 text-emeraldpop-400';
+      document.getElementById('iter-panel').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-alabaster-100/10">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-carbon-400">Signal: ${d.signal}</span>
+            <h3 class="text-xl font-bold text-alabaster-100 mt-0.5">${d.title}</h3>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full ${badgeClass}">${d.badge}</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div class="p-4 rounded-2xl bg-carbon-800 border border-carbon-700">
+            <div class="font-bold uppercase tracking-wider text-carbon-400 mb-1.5">Before</div>
+            <p class="text-alabaster-200">${d.before}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-carbon-800 border border-emeraldpop-400/40">
+            <div class="font-bold uppercase tracking-wider text-emeraldpop-400 mb-1.5">Product Change</div>
+            <p class="text-alabaster-100">${d.after}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emeraldpop-500/15 border border-emeraldpop-400/30">
+            <div class="font-bold uppercase tracking-wider text-emeraldpop-400 mb-1.5">User &amp; Math Impact</div>
+            <p class="text-alabaster-100 font-medium">${d.impact}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Wire listeners
+    document.querySelectorAll('.corpus-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderRedditChart(btn.dataset.corpus));
+    });
+    document.querySelectorAll('.scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderScope(btn.dataset.scope));
+    });
+    document.querySelectorAll('.iter-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderIter(btn.dataset.iter));
+    });
+
+    // 2b. Interactive Asana-Style Horizontal Scrollable Sprint View (Gantt)
+    const SCRUM_TICKETS = [
+      {
+        id: 'KOC-01', sprint: 's1', sprintLabel: 'Sprint 1 · Discovery',
+        start: 1, span: 2, status: 'done', milestone: false,
+        priority: 'P0', points: 3, initials: 'PR', tone: 'emerald',
+        title: 'Audit Apr 2026 Xbox Game Pass Pricing & Caps',
+        assignee: 'Pricing Research Agent',
+        handoff: 'Verified $9.99 Essential, $13.99 PC, $14.99 Premium, $22.99 Ultimate, Nov 2026 Cloud caps (5h/10h/15h), and Rewards limits ($25/$50/$100) from Xbox Wire.',
+        dod: 'Zero unverified prices; every tier figure tied to a live primary URL.'
+      },
+      {
+        id: 'KOC-02', sprint: 's1', sprintLabel: 'Sprint 1 · Discovery',
+        start: 1, span: 2, status: 'done', milestone: false,
+        priority: 'P0', points: 3, initials: 'CA', tone: 'emerald',
+        title: 'Competitive Tear-Down (6 Calculators) & Policy Audit',
+        assignee: 'Competitive & Policy Agent',
+        handoff: 'Audited 6 existing calculators (found MSRP bias & zero burst-subbing) and documented r/XboxGamePass Rule 8 and r/pcgaming Rule 6.',
+        dod: 'UVP whitespace matrix + compliance checklist approved by PM.'
+      },
+      {
+        id: 'KOC-03', sprint: 's1', sprintLabel: 'Sprint 1 · Discovery',
+        start: 2, span: 3, status: 'done', milestone: false,
+        priority: 'P0', points: 5, initials: 'DA', tone: 'emerald',
+        title: 'Macro US Population Analysis & N=40 Reddit Coding',
+        assignee: '4 Parallel Data Agents',
+        handoff: 'Split into 2 macro-dataset agents + 2 Reddit coders (20 console, 20 PC/general threads) to quantify selection bias and build 6 weighted personas.',
+        dod: 'Population share sums verified; Console vs. PC theme frequencies coded.'
+      },
+      {
+        id: 'KOC-04', sprint: 's2', sprintLabel: 'Sprint 2 · Build & Launch',
+        start: 5, span: 1, status: 'done', milestone: true,
+        priority: 'P0', points: 3, initials: 'PM', tone: 'mint',
+        title: 'PM Gate: Lock 1-Page PRD & RICE MVP Cuts',
+        assignee: 'PM Sign-Off Gate',
+        handoff: 'Scoped MVP to 1-click population presets, real sale/demo sliders, burst-subbing, and 2-gamer split; cut user auth and Steam API scraping.',
+        dod: 'Explicit PM approval signed before frontend sprint kickoff.'
+      },
+      {
+        id: 'KOC-05', sprint: 's2', sprintLabel: 'Sprint 2 · Build & Launch',
+        start: 6, span: 3, status: 'done', milestone: false,
+        priority: 'P0', points: 5, initials: 'FE', tone: 'mint',
+        title: 'Build KeepOrCut App & Chart.js Verdict Engine',
+        assignee: 'Frontend Build Agent',
+        handoff: 'Shipped self-contained HTML/Tailwind/Chart.js app with live verdict math, 01–05 progression rail, Calibri typography, and Reddit clipboard export.',
+        dod: 'Automated QA 0 errors + visual render verification passed.'
+      },
+      {
+        id: 'KOC-06', sprint: 's2', sprintLabel: 'Sprint 2 · Build & Launch',
+        start: 8, span: 1, status: 'done', milestone: false,
+        priority: 'P1', points: 2, initials: 'RO', tone: 'slate',
+        title: 'Deploy Live Static URL & Launch Outreach Kit',
+        assignee: 'Release Ops Agent',
+        handoff: 'Packaged deploy folder for Netlify Drop and drafted Modmail + quantified/qualitative feedback questions; logged Reddit .netlify.app spam-filter block.',
+        dod: 'Live public HTTPS link verified; channel friction logged for retro.'
+      },
+      {
+        id: 'KOC-07', sprint: 's3', sprintLabel: 'Sprint 3 · Feedback & v2',
+        start: 9, span: 2, status: 'done', milestone: false,
+        priority: 'P0', points: 3, initials: 'IB', tone: 'emerald',
+        title: 'Ship v1.1: Microsoft Rewards & Ownership Weighting',
+        assignee: 'Iteration Build Agent',
+        handoff: 'Implemented tier-capped Rewards offset ($25/$50/$100) for 35% console signal and 25% Permanent Ownership toggle for 100% PC signal.',
+        dod: 'Live state sync + Reddit summary export updated with 0 QA errors.'
+      },
+      {
+        id: 'KOC-08', sprint: 's3', sprintLabel: 'Sprint 3 · Feedback & v2',
+        start: 10, span: 1, status: 'done', milestone: false,
+        priority: 'P0', points: 2, initials: 'FA', tone: 'slate',
+        title: 'Target Audience Feedback Agent (3-Persona Critique)',
+        assignee: 'Target Audience Feedback Agent',
+        handoff: 'Flagged 17.79:1 Alabaster glare shock and hardcoded MSRP tiers; calculated WCAG AAA #1C2220 Slate-Grey surface and recommended Custom Effective Rate.',
+        dod: 'Actionable visual hex spec + top 1 feature gap delivered to PM.'
+      },
+      {
+        id: 'KOC-09', sprint: 's3', sprintLabel: 'Sprint 3 · Feedback & v2',
+        start: 11, span: 2, status: 'done', milestone: true,
+        priority: 'P0', points: 3, initials: 'FE', tone: 'mint',
+        title: 'Ship v2: Glare-Free Slate (#1C2220) + Custom Rate',
+        assignee: 'Frontend Build Agent',
+        handoff: 'Retired all bright white card fills across KeepOrCut and Case Study, wired editable $/mo override in Step 02, and verified 0 console errors.',
+        dod: 'WCAG AAA contrast verified + visual screenshot QA passed.'
+      },
+      {
+        id: 'KOC-10', sprint: 's3', sprintLabel: 'Sprint 3 · Feedback & v2',
+        start: 12, span: 1, status: 'backlog', milestone: false,
+        priority: 'P2', points: 2, initials: 'Q', tone: 'backlog',
+        title: 'v2.1 Queue: Cloud Hours Cap Alert & Custom Domain',
+        assignee: 'Next Sprint Queue',
+        handoff: 'Deferred 5h/10h/15h Cloud alert (20% console signal) and custom domain migration to clear Reddit filters in the next sprint.',
+        dod: 'Prioritized in backlog with clear RICE score and launch checklist.'
+      }
+    ];
+
+    const ASANA_SPRINT_GROUPS = [
+      { key: 's1', label: 'Sprint 1 · Discovery & Research', cols: 'Phases 1–4' },
+      { key: 's2', label: 'Sprint 2 · PRD, Build & Launch', cols: 'Phases 5–8' },
+      { key: 's3', label: 'Sprint 3 · Feedback & v2 Polish', cols: 'Phases 9–12' }
+    ];
+
+    let activeSprintFilter = 'all';
+    let selectedTicketId = 'KOC-09';
+
+    function renderScrumBoard() {
+      document.querySelectorAll('.sprint-filter-btn').forEach(btn => {
+        const active = btn.dataset.sprint === activeSprintFilter;
+        btn.className = active
+          ? 'sprint-filter-btn px-3 py-1.5 text-xs font-bold rounded-full bg-emeraldpop-400 text-carbon-950 transition'
+          : 'sprint-filter-btn px-3 py-1.5 text-xs font-bold rounded-full bg-carbon-850 text-carbon-400 border border-carbon-700 hover:text-alabaster-100 transition';
+      });
+
+      const visible = activeSprintFilter === 'all'
+        ? SCRUM_TICKETS
+        : SCRUM_TICKETS.filter(t => t.sprint === activeSprintFilter);
+
+      if (!visible.some(t => t.id === selectedTicketId) && visible.length > 0) {
+        selectedTicketId = visible[0].id;
+      }
+
+      const board = document.getElementById('scrum-board');
+      board.innerHTML = '';
+
+      // Asana Column Header (3 Sprint Spans x 4 Phases = 12 Columns)
+      const headerRow = document.createElement('div');
+      headerRow.className = 'grid grid-cols-[240px_1fr] border-b border-alabaster-100/10 bg-carbon-900/90';
+      headerRow.innerHTML = `
+        <div class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-carbon-400 border-r border-alabaster-100/10 flex items-center justify-between">
+          <span>Task &amp; Agent</span>
+          <span class="text-[10px] text-emeraldpop-400">Asana View</span>
+        </div>
+        <div class="grid grid-cols-12 divide-x divide-alabaster-100/10 text-center">
+          <div class="col-span-4 py-2.5 text-[11px] font-bold text-emeraldpop-400 bg-emeraldpop-500/10">Sprint 1 · Discovery</div>
+          <div class="col-span-4 py-2.5 text-[11px] font-bold text-alabaster-200 bg-carbon-850/60">Sprint 2 · Build &amp; Ship</div>
+          <div class="col-span-4 py-2.5 text-[11px] font-bold text-emeraldpop-400 bg-emeraldpop-500/10">Sprint 3 · Feedback &amp; v2</div>
+        </div>
+      `;
+      board.appendChild(headerRow);
+
+      // Sub-header ticks (P1..P12)
+      const subHeader = document.createElement('div');
+      subHeader.className = 'grid grid-cols-[240px_1fr] border-b border-alabaster-100/10 bg-carbon-950/80 text-[10px] text-carbon-500 font-bold';
+      let ticksHtml = '';
+      for (let i = 1; i <= 12; i++) {
+        ticksHtml += `<div class="py-1.5 text-center border-r border-alabaster-100/5">P${i}</div>`;
+      }
+      subHeader.innerHTML = `
+        <div class="px-4 py-1.5 border-r border-alabaster-100/10 uppercase tracking-wider">Delegation Swimlanes</div>
+        <div class="grid grid-cols-12">${ticksHtml}</div>
+      `;
+      board.appendChild(subHeader);
+
+      // Render grouped Asana sections
+      const groupsToRender = activeSprintFilter === 'all'
+        ? ASANA_SPRINT_GROUPS
+        : ASANA_SPRINT_GROUPS.filter(g => g.key === activeSprintFilter);
+
+      groupsToRender.forEach(group => {
+        const groupTickets = visible.filter(t => t.sprint === group.key);
+        if (groupTickets.length === 0) return;
+
+        const secRow = document.createElement('div');
+        secRow.className = 'grid grid-cols-[240px_1fr] bg-carbon-900/60 border-b border-alabaster-100/10';
+        secRow.innerHTML = `
+          <div class="px-4 py-2 text-xs font-bold text-alabaster-100 border-r border-alabaster-100/10 flex items-center gap-2">
+            <span class="text-emeraldpop-400">▾</span>
+            <span>${group.label}</span>
+          </div>
+          <div class="px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-carbon-500 flex items-center justify-between">
+            <span>${group.cols}</span>
+            <span>${groupTickets.length} tasks</span>
+          </div>
+        `;
+        board.appendChild(secRow);
+
+        groupTickets.forEach(t => {
+          const isSel = t.id === selectedTicketId;
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-[240px_1fr] border-b border-alabaster-100/5 hover:bg-carbon-850/40 transition';
+
+          const leftCell = document.createElement('button');
+          leftCell.type = 'button';
+          leftCell.className = `text-left px-4 py-2.5 border-r border-alabaster-100/10 flex items-center justify-between gap-2 transition ${isSel ? 'bg-carbon-850/90' : ''}`;
+          leftCell.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold ${isSel ? 'text-emeraldpop-400' : 'text-carbon-400'}">${t.id} · ${t.assignee}</div>
+              <div class="text-xs font-bold text-alabaster-100 truncate">${t.title}</div>
+            </div>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-carbon-900 border border-carbon-700 text-carbon-400 shrink-0">${t.points}pt</span>
+          `;
+          leftCell.addEventListener('click', () => {
+            selectedTicketId = t.id;
+            renderScrumBoard();
+          });
+
+          const track = document.createElement('div');
+          track.className = 'relative grid grid-cols-12 items-center py-2 px-1';
+          for (let c = 1; c <= 12; c++) {
+            const line = document.createElement('div');
+            line.className = 'h-full border-r border-alabaster-100/5 pointer-events-none';
+            line.style.gridColumn = `${c} / span 1`;
+            line.style.gridRow = '1';
+            track.appendChild(line);
+          }
+
+          const bar = document.createElement('button');
+          bar.type = 'button';
+          bar.style.gridColumn = `${t.start} / span ${t.span}`;
+          bar.style.gridRow = '1';
+
+          let barTone = 'bg-emeraldpop-500 text-alabaster-100 border border-emeraldpop-400/40';
+          if (t.tone === 'mint') barTone = 'bg-emeraldpop-400 text-carbon-950 border border-emeraldpop-300';
+          if (t.tone === 'slate') barTone = 'bg-carbon-800 text-alabaster-100 border border-emeraldpop-400/50';
+          if (t.tone === 'backlog') barTone = 'bg-carbon-900 text-carbon-400 border border-dashed border-carbon-500';
+
+          const ring = isSel ? 'ring-2 ring-alabaster-100 shadow-lg' : 'hover:brightness-110';
+          const badgeIcon = t.milestone ? '◆' : (t.status === 'done' ? '✓' : '○');
+
+          bar.className = `relative z-10 mx-1 px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 transition cursor-pointer ${barTone} ${ring}`;
+          bar.innerHTML = `
+            <span class="w-5 h-5 rounded-full bg-carbon-950/80 text-emeraldpop-400 text-[9px] font-bold flex items-center justify-center shrink-0">${t.initials}</span>
+            <span class="text-[11px] font-bold truncate">${badgeIcon} ${t.id} · ${t.title}</span>
+          `;
+          bar.addEventListener('click', () => {
+            selectedTicketId = t.id;
+            renderScrumBoard();
+          });
+
+          track.appendChild(bar);
+          row.appendChild(leftCell);
+          row.appendChild(track);
+          board.appendChild(row);
+        });
+      });
+
+      const cur = SCRUM_TICKETS.find(t => t.id === selectedTicketId) || SCRUM_TICKETS[0];
+      document.getElementById('ticket-inspector').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-alabaster-100/10">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emeraldpop-400 text-carbon-950 font-bold">${cur.id}</span>
+            <span class="font-bold text-alabaster-100 text-sm">${cur.title}</span>
+          </div>
+          <span class="text-[11px] font-bold text-emeraldpop-400">Assignee: ${cur.assignee} · ${cur.points} Story Pts</span>
+        </div>
+        <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-carbon-400">Agent Delegation &amp; Output</span>
+            <p class="text-alabaster-200 mt-1 leading-relaxed">${cur.handoff}</p>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldpop-400">Definition of Done</span>
+            <p class="text-alabaster-100 mt-1 leading-relaxed font-medium">${cur.dod}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.sprint-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSprintFilter = btn.dataset.sprint;
+        renderScrumBoard();
+      });
+    });
+
+    document.getElementById('asana-scroll-left').addEventListener('click', () => {
+      document.getElementById('asana-scroll-wrap').scrollBy({ left: -260, behavior: 'smooth' });
+    });
+    document.getElementById('asana-scroll-right').addEventListener('click', () => {
+      document.getElementById('asana-scroll-wrap').scrollBy({ left: 260, behavior: 'smooth' });
+    });
+
+    // Init all interactive sections
+    renderStages();
+    renderScrumBoard();
+    initCircanaChart();
+    renderRedditChart('console');
+    renderPersonas();
+    renderScope('shipped');
+    renderIter('v2_feedback');
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
